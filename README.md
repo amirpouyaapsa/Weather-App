@@ -109,6 +109,24 @@ Each week contains explanations, examples, practical applications, and important
 
 Implementing the `renderCurrent(data)` function to display weather information from a JavaScript object in the HTML document.
 
+### Week 2 — Arrays, Loops, Dynamic DOM Elements, and Events
+
+**Topics: Working with Collections and User Interaction**
+
+- Creating and managing arrays, accessing elements by index, and using `length`.
+- Adding and removing array elements with `push()`, `pop()`, `unshift()`, and `shift()`.
+- Iterating over arrays using the `for...of` loop.
+- Working with arrays of objects to organize data for multiple cities.
+- Creating HTML elements dynamically with `document.createElement()`.
+- Setting element content and attributes, and adding elements to the page using `append()`.
+- Separating element creation from rendering by using reusable functions.
+- Handling user interactions with the `click` event and `addEventListener()`.
+- Using callback functions to run code in response to user actions.
+
+**Practical Application:**
+
+Building weather cards dynamically from an array of city objects and displaying them when the user clicks a button.
+
 ## Project Goals
 
 - Strengthen my understanding of JavaScript fundamentals.

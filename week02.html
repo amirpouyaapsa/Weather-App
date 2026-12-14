@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسیر آموزشی | هفته دوم</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style_learning.css">
+</head>
+<body>
+    <header class="page-header">
+        <nav class="main-nav" aria-label="منوی اصلی">
+            <ul class="nav-list">
+                <li><a class="nav-link active" href="week00.html" aria-current="page">هفته صفر</a></li>
+                <li><a class="nav-link" href="week01.html">هفته اول</a></li>
+                <li><a class="nav-link" href="week02.html">هفته دوم</a></li>
+                <li><a class="nav-link nav-back" href="index.html">بازگشت به برنامه آب و هوا</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="journal">
+        
+        <article class="week" id="week-2">
+
+            <!-- عنوان هفته -->
+            <header class="week-head">
+                <p class="week-label">هفته دوم</p>
+                <h2>آرایه، حلقه، ساخت عنصر و رویداد</h2>
+            </header>
+
+            <!-- ----- نقشه این هفته ----- -->
+            <section class="topic">
+                <h3>نقشه این هفته</h3>
+                <p>در هفته اول فقط یک شهر را در عناصر ثابت HTML نشان می‌دادیم. این هفته چهار مشکل حل می‌شود:</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>مشکل</th>
+                                <th>راه‌حل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>چند شهر را چطور نگه دارم؟</td>
+                                <td>آرایه (<code>Array</code>)</td>
+                            </tr>
+                            <tr>
+                                <td>برای هر شهر یک کار را چطور تکرار کنم؟</td>
+                                <td>حلقه <code>for...of</code></td>
+                            </tr>
+                            <tr>
+                                <td>برای هر شهر یک کارت جدید چطور بسازم؟</td>
+                                <td><code>createElement</code> و <code>append</code></td>
+                            </tr>
+                            <tr>
+                                <td>با کلیک کاربر چطور واکنش نشان دهم؟</td>
+                                <td><code>addEventListener</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>نتیجه نهایی: صفحه‌ای که با کلیک روی یک دکمه، کارت آب‌وهوای همه شهرها را می‌سازد.</p>
+            </section>
+
+            <!-- ----- بخش ۱: آرایه ----- -->
+            <section class="topic">
+                <h3>۱. آرایه (<code>Array</code>)</h3>
+
+                <p>آرایه یک لیست مرتب از مقادیر است که همه در یک متغیر قرار دارند، مثل لیست خرید یا قفسه شماره‌دار کتابخانه. به جای ۲۰ متغیر برای ۲۰ شهر، یک نام کافی است. آبجکت یک چیز را توصیف می‌کند و آرایه چند چیز را نگه می‌دارد.</p>
+
+                <figure class="code-block">
+                    <pre><code>let cities = ['تهران', 'تبریز', 'شیراز'];   // ساخت با براکت
+
+// Index از 0 شروع می‌شود
+console.log(cities[0]);   // تهران
+cities[1] = 'اصفهان';     // تغییر عنصر
+
+// length تعداد عناصر است
+console.log(cities.length);               // 3
+console.log(cities[cities.length - 1]);   // آخرین عنصر</code></pre>
+                </figure>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>متد</th>
+                                <th>کار</th>
+                                <th>مثال</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>push(x)</code></td>
+                                <td>اضافه به انتها</td>
+                                <td><code>cities.push('مشهد')</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>pop()</code></td>
+                                <td>حذف از انتها</td>
+                                <td><code>cities.pop()</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>unshift(x)</code></td>
+                                <td>اضافه به ابتدا</td>
+                                <td><code>cities.unshift('کرج')</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>shift()</code></td>
+                                <td>حذف از ابتدا</td>
+                                <td><code>cities.shift()</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>مهم‌ترین ساختار پروژه، آرایه‌ای از آبجکت‌ها است که هر شهر یک آبجکت است:</p>
+
+                <figure class="code-block">
+                    <pre><code>let cities = [
+  { city: 'تهران', temp: 24, condition: 'آفتابی' },
+  { city: 'تبریز', temp: 12, condition: 'ابری' }
+];
+
+console.log(cities[1].city);   // تبریز، اول آبجکت دوم بعد ویژگی city
+cities.push({ city: 'مشهد', temp: 18, condition: 'بارانی' });</code></pre>
+                </figure>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>اولین عنصر <code>arr[0]</code> است و آخرین <code>arr[arr.length - 1]</code>، نه <code>arr[arr.length]</code>.</li>
+                    <li>اندیس خارج از محدوده خطا نمی‌دهد و <code>undefined</code> برمی‌گرداند.</li>
+                    <li><code>push</code> و <code>pop</code> سمت انتها هستند، <code>unshift</code> و <code>shift</code> سمت ابتدا. <code>pop</code> و <code>shift</code> عنصر حذف‌شده را برمی‌گردانند.</li>
+                    <li><code>cities(0)</code> خطا است. درست: <code>cities[0]</code>.</li>
+                    <li><code>const</code> فقط جلوی جایگزینی کل آرایه را می‌گیرد، نه تغییر عناصرش.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۲: حلقه for...of ----- -->
+            <section class="topic">
+                <h3>۲. حلقه <code>for...of</code></h3>
+
+                <p>حلقه یک کار را چند بار پشت سر هم انجام می‌دهد. <code>for...of</code> عناصر یک آرایه را یکی‌یکی می‌گیرد و برای هرکدام یک بار بدنه را اجرا می‌کند، مثل معلمی که اسامی کلاس را یکی‌یکی صدا می‌زند. لازم نیست تعداد عناصر را بشماری و بعد از آخرین عنصر حلقه خودش تمام می‌شود.</p>
+
+                <figure class="code-block">
+                    <pre><code>let cities = [
+  { city: 'تهران', temp: 24 },
+  { city: 'تبریز', temp: 12 },
+  { city: 'شیراز', temp: 30 }
+];
+
+// item در هر دور یک آبجکت کامل است
+for (let item of cities) {
+  console.log(item.city + ': ' + item.temp + ' درجه');
+}
+
+// جمع دماها، متغیر جمع باید بیرون از حلقه باشد
+let total = 0;
+for (let item of cities) {
+  total = total + item.temp;
+}
+console.log(total / cities.length);   // میانگین</code></pre>
+                </figure>
+
+                <p>در <code>for (let item of cities)</code> متغیر <code>item</code> متغیر تکرار است و نامش دلخواه است. بهتر است نام مفهومی بگذاری.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th><code>for...of</code></th>
+                                <th><code>for</code> معمولی</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>شکل</td>
+                                <td><code>for (let c of cities)</code></td>
+                                <td><code>for (let i = 0; i &lt; cities.length; i++)</code></td>
+                            </tr>
+                            <tr>
+                                <td>دسترسی به عنصر</td>
+                                <td>مستقیم: <code>c</code></td>
+                                <td>با اندیس: <code>cities[i]</code></td>
+                            </tr>
+                            <tr>
+                                <td>ریسک خطا</td>
+                                <td>کمتر</td>
+                                <td>بیشتر، مثل خطای یکی کم و زیاد</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>برای آرایه <code>of</code> بنویس. <code>in</code> اندیس‌ها را به صورت رشته می‌دهد و برای کلیدهای آبجکت است.</li>
+                    <li>اگر <code>let city of cities</code> نوشتی، داخل بدنه باید <code>city</code> بنویسی، نه <code>item</code>.</li>
+                    <li>متغیر جمع داخل حلقه در هر دور صفر می‌شود. آن را بیرون از حلقه تعریف کن.</li>
+                    <li>تغییر متغیر تکرار، آرایه اصلی را عوض نمی‌کند.</li>
+                    <li>اضافه یا حذف عنصر در حین حلقه رفتار غیرقابل‌پیش‌بینی دارد.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۳: createElement ----- -->
+            <section class="topic">
+                <h3>۳. ساخت عنصر با <code>createElement</code></h3>
+
+                <p>اگر تعداد شهرها از قبل معلوم نباشد، نمی‌شود به تعداد آن‌ها تگ نوشت. <code>document.createElement('تگ')</code> یک عنصر خالی و جدید در حافظه می‌سازد، مثل ظرف خالی در آشپزخانه. تا وقتی با <code>append</code> در صفحه قرار نگیرد، دیده نمی‌شود.</p>
+
+                <figure class="code-block">
+                    <pre><code>let container = document.querySelector('#cards');   // والد، از قبل در صفحه
+
+let card = document.createElement('div');   // ساخت در حافظه، هنوز دیده نمی‌شود
+card.className = 'card';                    // معادل class در HTML
+card.textContent = 'تهران: 24 درجه';
+
+container.append(card);                     // حالا در صفحه دیده می‌شود</code></pre>
+                </figure>
+
+                <p>برای هر شهر یک تابع کارت می‌سازد و حلقه آن را برای همه شهرها صدا می‌زند:</p>
+
+                <figure class="code-block">
+                    <pre><code>function createCard(data) {
+  let card = document.createElement('div');
+  card.className = 'card';
+
+  let title = document.createElement('h3');
+  title.textContent = data.city;
+
+  let temp = document.createElement('p');
+  temp.textContent = data.temp + ' °C';
+
+  card.append(title, temp);   // اجزا را داخل کارت می‌گذاریم
+  return card;                // فقط می‌سازد و برمی‌گرداند، نمایش بیرون از تابع است
+}
+
+for (let item of cities) {
+  container.append(createCard(item));
+}</code></pre>
+                </figure>
+
+                <p class="note"><strong>نکته:</strong> اگر شهر جدیدی به آرایه اضافه شود، کارتش بدون تغییر کد دیگری ساخته می‌شود. این یعنی محتوای پویا. ساخت (در تابع) و نمایش (<code>append</code>) را جدا نگه دار.</p>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>فراموش کردن <code>append</code>: عنصر ساخته می‌شود ولی در صفحه دیده نمی‌شود.</li>
+                    <li>نام تگ بدون <code>&lt;&gt;</code> نوشته می‌شود: <code>createElement('div')</code>.</li>
+                    <li>برای کلاس از <code>className</code> استفاده کن، نه <code>class</code>.</li>
+                    <li>عنصر را داخل بدنه حلقه بساز. اگر بیرون از حلقه باشد، فقط یک عنصر وجود دارد و در هر دور جابه‌جا می‌شود.</li>
+                    <li>یک عنصر فقط یک جا می‌تواند باشد. <code>append</code> دوم آن را جابه‌جا می‌کند، نه کپی.</li>
+                    <li>اجرای دوباره کد، کارت‌های تکراری اضافه می‌کند. قبلش <code>container.textContent = ''</code> را بنویس.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۴: رویداد کلیک ----- -->
+            <section class="topic">
+                <h3>۴. رویداد کلیک و <code>addEventListener</code></h3>
+
+                <p>رویداد اتفاقی است که در صفحه می‌افتد، مثل کلیک. <code>addEventListener</code> یک شنونده به عنصر وصل می‌کند که منتظر رویداد می‌ماند، مثل زنگ در خانه که هر وقت زده شد می‌روی در را باز می‌کنی. تابعی که هنگام رویداد اجرا می‌شود Callback نام دارد.</p>
+
+                <figure class="code-block">
+                    <pre><code>let button = document.querySelector('#showBtn');
+
+function handleClick() {
+  console.log('دکمه کلیک شد');
+}
+
+button.addEventListener('click', handleClick);   // callback بدون پرانتز
+
+// همان کار با Arrow Function و پارامتر event
+button.addEventListener('click', (event) =&gt; {
+  console.log(event.type);     // click
+  console.log(event.target);   // خود دکمه
+});</code></pre>
+                </figure>
+
+                <p class="note"><strong>نکته مهم:</strong> <code>handleClick</code> یعنی «بعداً، هنگام کلیک اجرا کن». <code>handleClick()</code> یعنی «همین الان اجرا کن» و نتیجه‌اش به جای تابع به شنونده داده می‌شود.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th><code>onclick</code></th>
+                                <th><code>addEventListener</code></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>چند شنونده روی یک عنصر</td>
+                                <td>فقط آخرین</td>
+                                <td>همه</td>
+                            </tr>
+                            <tr>
+                                <td>نام رویداد</td>
+                                <td>بدون رشته</td>
+                                <td>رشته <code>'click'</code></td>
+                            </tr>
+                            <tr>
+                                <td>توصیه</td>
+                                <td>روش قدیمی</td>
+                                <td>روش استاندارد</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>پرانتز بعد از نام callback تابع را فوراً اجرا می‌کند.</li>
+                    <li>نام رویداد رشته است و بدون <code>on</code> نوشته می‌شود: <code>'click'</code>، نه <code>click</code> و نه <code>'onclick'</code>.</li>
+                    <li>اگر <code>querySelector</code> دکمه را پیدا نکند، <code>null.addEventListener</code> خطا می‌دهد. id و جای <code>&lt;script&gt;</code> را بررسی کن.</li>
+                    <li>شنونده را یک بار و بیرون از callback وصل کن. اتصال داخل callback در هر کلیک یک شنونده تازه اضافه می‌کند.</li>
+                    <li>کد داخل callback فقط هنگام رویداد اجرا می‌شود، نه هنگام لود صفحه.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۵: پروژه آب‌وهوا ----- -->
+            <section class="topic">
+                <h3>۵. پروژه آب‌وهوا: کنار هم گذاشتن مفاهیم</h3>
+
+                <figure class="code-block">
+                    <figcaption>HTML</figcaption>
+                    <pre><code>&lt;button id="showBtn"&gt;نمایش آب‌وهوا&lt;/button&gt;
+&lt;div id="cards"&gt;&lt;/div&gt;
+&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+                </figure>
+
+                <figure class="code-block">
+                    <figcaption>script.js</figcaption>
+                    <pre><code>// ۱) داده: آرایه‌ای از آبجکت‌ها
+let cities = [
+  { city: 'تهران', temp: 24, condition: 'آفتابی' },
+  { city: 'تبریز', temp: 12, condition: 'ابری' },
+  { city: 'شیراز', temp: 30, condition: 'آفتابی' }
+];
+
+// ۲) تابعی که یک کارت می‌سازد
+function createCard(data) {
+  let card = document.createElement('div');
+  card.className = 'card';
+
+  let title = document.createElement('h3');
+  title.textContent = data.city;
+
+  let temp = document.createElement('p');
+  temp.textContent = data.temp + ' °C';
+
+  let condition = document.createElement('p');
+  condition.textContent = data.condition;
+
+  card.append(title, temp, condition);
+  return card;
+}
+
+// ۳) تابعی که همه کارت‌ها را نمایش می‌دهد
+function showAllCards() {
+  let container = document.querySelector('#cards');
+  container.textContent = '';   // پاک کردن کارت‌های قبلی
+
+  for (let item of cities) {
+    container.append(createCard(item));
+  }
+}
+
+// ۴) اتصال به کلیک دکمه
+let button = document.querySelector('#showBtn');
+button.addEventListener('click', showAllCards);</code></pre>
+                </figure>
+
+                <p>جریان اجرا:</p>
+                <ol>
+                    <li>صفحه باز می‌شود، آرایه و توابع تعریف می‌شوند و شنونده به دکمه وصل می‌شود. هنوز هیچ کارتی ساخته نشده است.</li>
+                    <li>کاربر کلیک می‌کند و مرورگر <code>showAllCards</code> را اجرا می‌کند.</li>
+                    <li>کارت‌های قبلی پاک می‌شوند تا با چند کلیک، کارت تکراری ساخته نشود.</li>
+                    <li><code>for...of</code> روی هر شهر می‌چرخد. <code>createCard</code> کارت را می‌سازد و <code>append</code> آن را در صفحه می‌گذارد.</li>
+                </ol>
+            </section>
+
+            <!-- ----- جمع‌بندی هفته ----- -->
+            <section class="topic">
+                <h3>جمع‌بندی هفته دوم</h3>
+                <ul>
+                    <li>آرایه: لیست مرتب با <code>[ ]</code> و اندیس از 0. <code>length</code> تعداد عناصر را می‌دهد.</li>
+                    <li><code>for...of</code>: برای هر عنصر یک بار بدنه را اجرا می‌کند.</li>
+                    <li><code>createElement</code>: عنصر را در حافظه می‌سازد و <code>append</code> آن را در صفحه می‌گذارد.</li>
+                    <li><code>addEventListener</code>: callback را به رویداد وصل می‌کند.</li>
+                </ul>
+
+                <p class="note"><strong>منطق کلی:</strong> داده (آرایه از آبجکت‌ها) ← تکرار (<code>for...of</code>) ← ساخت (<code>createElement</code>) ← نمایش (<code>append</code>) ← راه‌انداز (<code>addEventListener</code>).</p>
+
+                <h4>قوانین مرور</h4>
+                <ol>
+                    <li>اندیس از صفر شروع می‌شود.</li>
+                    <li>عنصری که <code>append</code> نشده باشد، در صفحه نیست.</li>
+                    <li>callback را بدون پرانتز بنویس.</li>
+                    <li>عنصر <code>null</code> یعنی <code>querySelector</code> چیزی پیدا نکرده. id، class و جای <code>&lt;script&gt;</code> را بررسی کن.</li>
+                </ol>
+            </section>
+        </article>
+    </main>
+    <footer class="page-footer">
+        <a class="to-top" href="#" aria-label="بازگشت به بالای صفحه">↑</a>
+    </footer>
+</body>
+</html>

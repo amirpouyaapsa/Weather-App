@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسیر آموزشی | هفته صفر</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style_learning.css">
+</head>
+<body>
+    <header class="page-header">
+        <nav class="main-nav" aria-label="منوی اصلی">
+            <ul class="nav-list">
+                <li><a class="nav-link" href="week00.html">هفته صفر</a></li>
+                <li><a class="nav-link" href="week01.html">هفته اول</a></li>
+                <li><a class="nav-link" href="week02.html">هفته دوم</a></li>
+                <li><a class="nav-link nav-back" href="index.html">بازگشت به برنامه آب و هوا</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="journal">
+        <article class="week">
+            <header class="week-head">
+                <p class="week-label">هفته صفر</p>
+                <h2>ویژگی <code>defer</code> در جاوااسکریپت</h2>
+            </header>
+
+            <!-- ----- بخش ۱: مسئله ----- -->
+            <section class="topic">
+                <h3>۱. مسئله</h3>
+                <p>مرورگر فایل HTML را از بالا به پایین می‌خواند. صفحه از دو بخش ساخته می‌شود:</p>
+                <ul>
+                    <li><strong>HTML:</strong> اسکلت صفحه (دکمه، عنوان، فرم)</li>
+                    <li><strong>JavaScript:</strong> رفتار صفحه (کلیک، نمایش پیام)</li>
+                </ul>
+                <p>اگر تگ <code>script</code> داخل <code>head</code> باشد:</p>
+
+                <!-- بلوک کد: figcaption نام فایل یا توضیح کوتاه است -->
+                <figure class="code-block">
+                    <pre><code>&lt;head&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+                </figure>
+
+                <p>مرورگر همان‌جا دانلود و اجرای فایل را انجام می‌دهد و تا پایان کار، خواندن HTML را متوقف می‌کند.</p>
+
+                <p>دو مشکل پیش می‌آید:</p>
+                <ol>
+                    <li>فایل حجیم، نمایش صفحه را دیر می‌کند.</li>
+                    <li>اگر اسکریپت به عنصری نیاز داشته باشد که هنوز ساخته نشده، آن را پیدا نمی‌کند و خطا می‌دهد.</li>
+                </ol>
+            </section>
+
+            <!-- ----- بخش ۲: راه‌حل ----- -->
+            <section class="topic">
+                <h3>۲. راه‌حل: <code>defer</code></h3>
+
+                <figure class="code-block">
+                    <pre><code>&lt;head&gt;
+    &lt;script src="script.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+                </figure>
+
+                <p>رفتار مرورگر با <code>defer</code>:</p>
+                <ol>
+                    <li>فایل JavaScript را <strong>هم‌زمان</strong> با خواندن HTML دانلود می‌کند.</li>
+                    <li>برای دانلود، خواندن HTML را متوقف <strong>نمی‌کند</strong>.</li>
+                    <li>اجرای اسکریپت را به <strong>بعد از کامل شدن HTML</strong> می‌اندازد.</li>
+                    <li>چند اسکریپت <code>defer</code> را <strong>به ترتیب نوشته‌شدن</strong> اجرا می‌کند.</li>
+                </ol>
+
+                <!-- کادر نکته: برای هر نکته کوتاه و مهم از این کلاس استفاده کن -->
+                <p class="note"><strong>نکته:</strong> اسکریپت‌های <code>defer</code> قبل از رویداد <code>DOMContentLoaded</code> اجرا می‌شوند.</p>
+            </section>
+
+            <!-- ----- بخش ۳: مثال ----- -->
+            <section class="topic">
+                <h3>۳. مثال</h3>
+
+                <figure class="code-block">
+                    <figcaption>index.html</figcaption>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;آموزش defer&lt;/title&gt;
+    &lt;script src="script.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;button id="myButton"&gt;کلیک کن&lt;/button&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </figure>
+
+                <figure class="code-block">
+                    <figcaption>script.js</figcaption>
+                    <pre><code>const button = document.getElementById("myButton");
+
+button.addEventListener("click", function () {
+    alert("سلام!");
+});</code></pre>
+                </figure>
+
+                <p>مراحل اجرا:</p>
+                <ol>
+                    <li>مرورگر فایل <code>script.js</code> را دانلود می‌کند، ولی اجرایش را نگه می‌دارد.</li>
+                    <li>HTML تا آخر خوانده می‌شود و دکمه ساخته می‌شود.</li>
+                    <li>اسکریپت اجرا می‌شود، دکمه را پیدا می‌کند و رویداد کلیک را به آن وصل می‌کند.</li>
+                    <li>با کلیک روی دکمه، پیام <code>سلام!</code> نمایش داده می‌شود.</li>
+                </ol>
+
+                <p><strong>بدون <code>defer</code></strong> (اسکریپت داخل <code>head</code>): کد قبل از ساخته شدن دکمه اجرا می‌شود، مقدار <code>button</code> برابر <code>null</code> است و <code>addEventListener</code> خطا می‌دهد.</p>
+            </section>
+
+            <!-- ----- بخش ۴: مقایسه دو روش ----- -->
+            <section class="topic">
+                <h3>۴. <code>defer</code> در ابتدا یا اسکریپت در انتهای <code>body</code>؟</h3>
+
+                <p>روش دوم این است که اسکریپت درست قبل از <code>&lt;/body&gt;</code> قرار بگیرد:</p>
+
+                <figure class="code-block">
+                    <pre><code>&lt;body&gt;
+
+    &lt;button id="myButton"&gt;کلیک کن&lt;/button&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+                </figure>
+
+                <p>این روش هم کار می‌کند، چون دکمه قبل از اسکریپت ساخته شده است.</p>
+
+                <!-- جدول داخل div قرار دارد تا در موبایل اسکرول افقی بگیرد -->
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ویژگی</th>
+                                <th><code>defer</code> در <code>head</code></th>
+                                <th>اسکریپت در انتهای <code>body</code></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>شروع دانلود</td>
+                                <td>هم‌زمان با خواندن HTML</td>
+                                <td>وقتی مرورگر به تگ اسکریپت برسد</td>
+                            </tr>
+                            <tr>
+                                <td>توقف HTML هنگام دانلود</td>
+                                <td>خیر</td>
+                                <td>بله</td>
+                            </tr>
+                            <tr>
+                                <td>زمان اجرا</td>
+                                <td>بعد از کامل شدن HTML</td>
+                                <td>هنگام رسیدن به تگ اسکریپت</td>
+                            </tr>
+                            <tr>
+                                <td>دسترسی به عناصر</td>
+                                <td>همه عناصر صفحه</td>
+                                <td>عناصری که بالاتر از اسکریپت‌اند</td>
+                            </tr>
+                            <tr>
+                                <td>ترتیب اجرای چند اسکریپت</td>
+                                <td>حفظ می‌شود</td>
+                                <td>به ترتیب نوشتن در صفحه</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>تفاوت سرعت:</strong> با <code>defer</code> دانلود از ابتدا شروع می‌شود و با خواندن HTML هم‌زمان است. در روش انتهای <code>body</code>، دانلود دیرتر شروع می‌شود. اندازه این تفاوت به حجم فایل و سرعت شبکه بستگی دارد.</p>
+            </section>
+
+            <!-- ----- بخش ۵: نکات مهم ----- -->
+            <section class="topic">
+                <h3>۵. نکات مهم</h3>
+                <ul>
+                    <li><code>defer</code> فقط روی اسکریپت‌های خارجی (با <code>src</code>) اثر دارد و روی اسکریپت‌های درون‌خطی بی‌اثر است.</li>
+                    <li>اگر اسکریپت به عناصر صفحه نیاز دارد، <code>defer</code> در <code>head</code> انتخاب مناسبی است.</li>
+                    <li>اسکریپت در انتهای <code>body</code> هم روش معتبری است، ولی دانلودش دیرتر شروع می‌شود.</li>
+                    <li>اگر ترتیب اجرای چند فایل مهم است، <code>defer</code> ترتیب را حفظ می‌کند. <code>async</code> این تضمین را نمی‌دهد.</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+    <footer class="page-footer">
+        <a class="to-top" href="#" aria-label="بازگشت به بالای صفحه">↑</a>
+    </footer>
+</body>
+</html>

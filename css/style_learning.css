@@ -13,6 +13,11 @@ select {
     font-family: "MyVazirmatn", sans-serif;
 }
 
+/* اسکرول نرم برای دکمه بازگشت به بالا */
+html {
+    scroll-behavior: smooth;
+}
+
 :root {
     --bg: #eef3f8;            /* پس‌زمینه صفحه */
     --surface: #ffffff;       /* پس‌زمینه کارت هر هفته */
@@ -30,6 +35,7 @@ select {
     --radius: 24px;
 
     --content-width: 900px;   /* حداکثر عرض محتوا */
+    
 }
 
 body {
@@ -40,35 +46,104 @@ body {
     padding: 0 1rem 3rem;
 }
 
-/*========================================== لینک برگشت به صفحه اصلی */
-.back-link {
-    text-decoration: none;
-    color: var(--accent);
-    font-size: 0.9rem;
-    transition: color 0.6s;
-}
-.back-link:hover {
-    text-decoration: none;
-    color:blue;
-}
-
 /*============================================ هدر صفحه */
 .page-header {
     max-width: var(--content-width);
     margin: 0 auto;
-    padding: 2.5rem 0 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-.page-header h1 {
-    font-size: 2rem;
-    margin: 0.75rem 0 0.25rem;
-}
-.page-header p {
-    color: var(--text-soft);
+    padding: 2rem 0 1.5rem;
 }
 
+.site-title {
+    margin: 0;
+}
+
+.site-title img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(31, 111, 178, 0.2);
+}
+
+/*============================================ منوی افقی */
+.main-nav {
+    margin-top: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.5rem;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    display: block;
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: background 0.3s, color 0.3s;
+}
+
+.nav-link:hover {
+    background: var(--inline-code-bg);
+    color: var(--accent);
+}
+
+/* صفحه جاری */
+/* .nav-link.active {
+    background: var(--accent);
+    color: #fff;
+} */
+
+/* دکمه بازگشت به برنامه آب و هوا */
+.nav-back {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.nav-back:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+/*============================================ فوتر و دکمه بازگشت به بالا */
+.page-footer {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+}
+
+.to-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(31, 111, 178, 0.3);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.to-top:hover {
+    background: var(--code-bg);
+    transform: translateY(-4px);
+}
 /*========================================== کارت هفته اول */
 .journal {
     max-width: var(--content-width);
@@ -212,14 +287,6 @@ th {
     background: var(--bg);
 }
 
-
-/* =====================================================
-   افزوده‌های هفته اول
-   محل قرارگیری: انتهای learning.css، بعد از آخرین بخش (موبایل).
-   کدهای قبلی تغییر نمی‌کنند و فقط این دو قاعده اضافه می‌شوند.
-   ===================================================== */
-
-
 /* عنوان فرعی «اشتباهات رایج» داخل هر بخش */
 .topic h4 {
     font-size: 1.05rem;
@@ -238,8 +305,9 @@ td code {
 
 /* ---------- ۸. موبایل ---------- */
 @media (max-width: 600px) {
-    .page-header h1 {
-        font-size: 1.6rem;
+    .nav-link {
+        padding: 0.4rem 0.9rem;
+        font-size: 0.85rem;
     }
 
     .week {

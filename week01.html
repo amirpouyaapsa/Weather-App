@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسیر آموزشی | هفته اول</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style_learning.css">
+</head>
+<body>
+    <header class="page-header">
+        <nav class="main-nav" aria-label="منوی اصلی">
+            <ul class="nav-list">
+                <li><a class="nav-link active" href="week00.html" aria-current="page">هفته صفر</a></li>
+                <li><a class="nav-link" href="week01.html">هفته اول</a></li>
+                <li><a class="nav-link" href="week02.html">هفته دوم</a></li>
+                <li><a class="nav-link nav-back" href="index.html">بازگشت به برنامه آب و هوا</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="journal">
+        <article class="week" id="week-1">
+
+            <!-- عنوان هفته -->
+            <header class="week-head">
+                <p class="week-label">هفته اول</p>
+                <h2>داده، تابع و نمایش در صفحه</h2>
+            </header>
+
+            <!-- ----- نقشه این هفته ----- -->
+            <section class="topic">
+                <h3>نقشه این هفته</h3>
+                <p>هر برنامه وب ساده سه کار انجام می‌دهد:</p>
+                <ol>
+                    <li>اطلاعات را نگه می‌دارد: <code>Object</code> و <code>Property</code></li>
+                    <li>کار تکرارپذیر انجام می‌دهد: <code>Function</code> و <code>Parameter</code></li>
+                    <li>نتیجه را در صفحه نشان می‌دهد: <code>querySelector</code> و <code>textContent</code></li>
+                </ol>
+                <p>پروژه راهنمای این هفته: برنامه ساده آب‌وهوا.</p>
+            </section>
+
+            <!-- ----- بخش ۱: آبجکت ----- -->
+            <section class="topic">
+                <h3>۱. آبجکت (<code>Object</code>)</h3>
+
+                <p>آبجکت یک جعبه است که چند اطلاعات مرتبط را با برچسب کنار هم نگه می‌دارد، مثل شناسنامه. هر اطلاعات یک جفت «کلید: مقدار» است. کلید برچسب است و مقدار خود اطلاعات.</p>
+
+                <figure class="code-block">
+                    <pre><code>// ساخت: آکولاد، جفت‌های کلید و مقدار، ویرگول بین جفت‌ها
+let weather = {
+  city: 'تهران',
+  temp: 24
+};
+
+// خواندن
+console.log(weather.city);      // Dot Notation
+console.log(weather['city']);   // Bracket Notation
+
+// اضافه یا تغییر با یک سینتکس
+weather.humidity = 40;   // کلید نبود، ساخته می‌شود
+weather.temp = 26;       // کلید بود، مقدارش عوض می‌شود
+
+// حذف
+delete weather.humidity;</code></pre>
+                </figure>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Dot Notation</th>
+                                <th>Bracket Notation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>شکل</td>
+                                <td><code>weather.city</code></td>
+                                <td><code>weather['city']</code></td>
+                            </tr>
+                            <tr>
+                                <td>کاربرد</td>
+                                <td>انتخاب پیش‌فرض، کوتاه‌تر و خواناتر</td>
+                                <td>وقتی کلید در یک متغیر است یا فاصله دارد</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>فراموش کردن ویرگول بین جفت‌ها خطای سینتکس می‌دهد.</li>
+                    <li>داخل آبجکت باید <code>:</code> نوشت، نه <code>=</code>.</li>
+                    <li>خواندن کلید ناموجود خطا نمی‌دهد و <code>undefined</code> برمی‌گرداند.</li>
+                    <li><code>weather[city]</code> بدون کوتیشن یعنی متغیری به نام <code>city</code>. درست: <code>weather['city']</code>.</li>
+                    <li><code>const</code> فقط جلوی جایگزینی کل آبجکت را می‌گیرد، نه تغییر محتوای داخلش.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۲: ویژگی‌های آبجکت ----- -->
+            <section class="topic">
+                <h3>۲. ویژگی‌های آبجکت (<code>Property</code>)</h3>
+
+                <p>هر جفت کلید و مقدار داخل آبجکت یک Property است. کلید اسم است و همیشه رشته است. مقدار داده است و می‌تواند عدد، متن، <code>true/false</code> یا حتی آبجکت دیگر باشد. مثال: ماشین یک آبجکت است و رنگ و مدلش ویژگی‌های آن.</p>
+
+                <figure class="code-block">
+                    <pre><code>let weather = {
+  city: 'تهران',
+  temp: 36,
+  minTemp: 22,
+  maxTemp: 38,
+  temps: { min: 15, max: 28 }   // مقدار می‌تواند آبجکت دیگر باشد
+};
+
+// ویژگی مثل هر مقدار دیگر در محاسبه و شرط استفاده می‌شود
+let range = weather.maxTemp - weather.minTemp;   // 16
+if (weather.temp &gt; 35) {
+  console.log('هوا خیلی گرم است');
+}
+
+// ویژگی تو در تو: اول temps، بعد max
+console.log(weather.temps.max);   // 28</code></pre>
+                </figure>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>جاوااسکریپت به حروف بزرگ و کوچک حساس است: <code>weather.Temp</code> برابر <code>undefined</code> است.</li>
+                    <li>برای مقایسه از <code>===</code> استفاده کن. علامت <code>=</code> مقدار می‌دهد.</li>
+                    <li>عدد داخل کوتیشن متن است: <code>'24' + 1</code> می‌شود <code>'241'</code>.</li>
+                    <li>ویژگی با <code>weather.temp</code> خوانده می‌شود، نه فقط <code>temp</code>.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۳: تابع ----- -->
+            <section class="topic">
+                <h3>۳. تابع (<code>Function</code>)</h3>
+
+                <p>تابع یک دستورالعمل نام‌دار است، مثل دستور پخت غذا: یک‌بار می‌نویسی و هر چند بار بخواهی اجرا می‌کنی. تعریف تابع آن را اجرا نمی‌کند. فراخوانی با <code>()</code> اجرایش می‌کند.</p>
+
+                <figure class="code-block">
+                    <pre><code>function sayHello() {   // تعریف، هنوز اجرا نمی‌شود
+  console.log('سلام');
+}
+sayHello();             // فراخوانی، اجرا می‌شود
+
+function getCity() {
+  return 'تهران';       // مقدار را تحویل می‌دهد و تابع را تمام می‌کند
+}
+let name = getCity();   // name برابر 'تهران' است</code></pre>
+                </figure>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th><code>console.log</code></th>
+                                <th><code>return</code></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>کار</td>
+                                <td>مقدار را فقط در کنسول نشان می‌دهد</td>
+                                <td>مقدار را به جای فراخوانی برمی‌گرداند</td>
+                            </tr>
+                            <tr>
+                                <td>ذخیره در متغیر</td>
+                                <td>خیر</td>
+                                <td>بله</td>
+                            </tr>
+                            <tr>
+                                <td>پایان تابع</td>
+                                <td>خیر</td>
+                                <td>بله</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li><code>sayHello</code> بدون پرانتز فقط خود تابع است. <code>sayHello()</code> آن را اجرا می‌کند.</li>
+                    <li>تابعی که تعریف شود و صدا زده نشود، هیچ کاری نمی‌کند.</li>
+                    <li>برای ذخیره نتیجه در متغیر باید <code>return</code> بنویسی.</li>
+                    <li>کد بعد از <code>return</code> اجرا نمی‌شود.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۴: پارامتر ----- -->
+            <section class="topic">
+                <h3>۴. پارامتر (<code>Parameter</code>)</h3>
+
+                <p>پارامتر یک جای خالی داخل تابع است که هر بار با مقدار تازه‌ای پر می‌شود، مثل دستگاه آب‌میوه‌گیری که هر بار میوه متفاوتی می‌گیرد. پارامتر در تعریف تابع می‌آید. آرگومان مقدار واقعی در فراخوانی است.</p>
+
+                <figure class="code-block">
+                    <pre><code>function showWeather(city, temp) {   // city و temp پارامترند
+  console.log(city + ': ' + temp + ' درجه');
+}
+showWeather('تهران', 24);   // این دو مقدار آرگومان‌اند و به ترتیب می‌رسند
+
+// آبجکت هم می‌تواند آرگومان باشد
+let weather = { city: 'تهران', temp: 24 };
+
+function describe(data) {
+  return data.city + ': ' + data.temp + ' درجه';
+}
+console.log(describe(weather));   // تهران: 24 درجه</code></pre>
+                </figure>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>ترتیب آرگومان‌ها مهم است: <code>showWeather(24, 'تهران')</code> شهر را 24 می‌گیرد.</li>
+                    <li>پارامتری که آرگومان نگیرد برابر <code>undefined</code> می‌شود.</li>
+                    <li>پارامتر فقط داخل تابع وجود دارد. بیرون از آن خطای <code>is not defined</code> می‌گیری.</li>
+                    <li>نام‌های نامفهوم مثل <code>f(a, b)</code> خوانایی ندارند. از <code>city</code> و <code>temp</code> استفاده کن.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۵: querySelector ----- -->
+            <section class="topic">
+                <h3>۵. <code>querySelector</code></h3>
+
+                <p>DOM نمایشی از صفحه HTML است که جاوااسکریپت می‌تواند بخواند و تغییر دهد. هر تگ در DOM یک عنصر است. <code>querySelector</code> یک عنصر را پیدا می‌کند، مثل جستجوی یک نفر در دفترچه تلفن.</p>
+
+                <figure class="code-block">
+                    <figcaption>HTML</figcaption>
+                    <pre><code>&lt;h1 id="city"&gt;&lt;/h1&gt;
+&lt;p class="temp"&gt;&lt;/p&gt;</code></pre>
+                </figure>
+
+                <figure class="code-block">
+                    <figcaption>JavaScript</figcaption>
+                    <pre><code>let cityElement = document.querySelector('#city');   // با ID
+let tempElement = document.querySelector('.temp');   // با class
+let titleElement = document.querySelector('h1');     // با نام تگ
+
+let x = document.querySelector('#notExist');
+console.log(x);   // null، چون عنصری پیدا نشد</code></pre>
+                </figure>
+
+                <ul>
+                    <li><code>#</code> برای ID است و ID باید در صفحه یکتا باشد.</li>
+                    <li><code>.</code> برای class است و چند عنصر می‌توانند یک class داشته باشند.</li>
+                    <li>اگر چند عنصر مطابق باشد، فقط اولین برگردانده می‌شود.</li>
+                </ul>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>فراموش کردن <code>#</code> یا <code>.</code>: <code>querySelector('city')</code> دنبال تگی به نام <code>&lt;city&gt;</code> می‌گردد.</li>
+                    <li>اشتباه تایپی در id یا class نتیجه <code>null</code> می‌دهد و استفاده از آن خطا می‌دهد.</li>
+                    <li>اگر <code>&lt;script&gt;</code> بالای عناصر باشد، عنصر هنوز ساخته نشده و نتیجه <code>null</code> است. اسکریپت را پایین <code>body</code> بگذار یا از <code>defer</code> استفاده کن (هفته صفر).</li>
+                    <li>الگو باید رشته باشد: <code>querySelector(#city)</code> بدون کوتیشن خطا می‌دهد.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۶: textContent ----- -->
+            <section class="topic">
+                <h3>۶. <code>textContent</code></h3>
+
+                <p><code>textContent</code> ویژگی یک عنصر HTML است که متن داخل آن را نگه می‌دارد، مثل نوشته روی تابلوی اعلانات. با آن متن عنصر را می‌خوانیم یا عوض می‌کنیم. سینتکس آن همان تغییر ویژگی آبجکت است، چون عنصر HTML هم یک آبجکت است.</p>
+
+                <figure class="code-block">
+                    <pre><code>let message = document.querySelector('#message');
+
+console.log(message.textContent);         // خواندن متن
+message.textContent = 'هوا آفتابی است';   // تغییر، متن قبلی جایگزین می‌شود
+message.textContent = 24 + ' °C';         // عدد و متن با هم</code></pre>
+                </figure>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th><code>textContent</code></th>
+                                <th><code>innerHTML</code></th>
+                                <th><code>value</code></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>محتوا</td>
+                                <td>فقط متن</td>
+                                <td>متن و تگ HTML</td>
+                                <td>چیزی که کاربر در input تایپ کرده</td>
+                            </tr>
+                            <tr>
+                                <td>توصیه</td>
+                                <td>انتخاب پیش‌فرض</td>
+                                <td>فقط وقتی تگ لازم است</td>
+                                <td>فقط برای input</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>بدون عنصر کار نمی‌کند: باید <code>element.textContent = 'سلام'</code> نوشت.</li>
+                    <li>اگر عنصر <code>null</code> باشد، نوشتن <code>textContent</code> خطا می‌دهد.</li>
+                    <li>علامت <code>=</code> متن قبلی را کاملاً پاک می‌کند. برای نگه داشتن آن از <code>+</code> استفاده کن.</li>
+                    <li>تگ HTML داخل <code>textContent</code> به صورت متن ساده نمایش داده می‌شود.</li>
+                    <li>کوتیشن دور نام متغیر، خود نام را می‌نویسد: <code>'city'</code> یعنی کلمه city، نه مقدار متغیر.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۷: پروژه آب‌وهوا ----- -->
+            <section class="topic">
+                <h3>۷. پروژه آب‌وهوا: کنار هم گذاشتن مفاهیم</h3>
+
+                <figure class="code-block">
+                    <figcaption>HTML</figcaption>
+                    <pre><code>&lt;h1 id="city"&gt;&lt;/h1&gt;
+&lt;p id="temp"&gt;&lt;/p&gt;
+&lt;p id="condition"&gt;&lt;/p&gt;
+&lt;p id="range"&gt;&lt;/p&gt;
+
+&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+                </figure>
+
+                <figure class="code-block">
+                    <figcaption>script.js</figcaption>
+                    <pre><code>// ۱) داده: Object
+let tehran = {
+  city: 'تهران',
+  temp: 24,
+  condition: 'آفتابی',
+  minTemp: 15,
+  maxTemp: 28
+};
+
+let tabriz = {
+  city: 'تبریز',
+  temp: 12,
+  condition: 'ابری',
+  minTemp: 5,
+  maxTemp: 14
+};
+
+// ۲) تابع با پارامتر
+function showWeather(data) {
+  // ۳) پیدا کردن عناصر
+  let cityElement = document.querySelector('#city');
+  let tempElement = document.querySelector('#temp');
+  let conditionElement = document.querySelector('#condition');
+  let rangeElement = document.querySelector('#range');
+
+  // ۴) نوشتن در عناصر
+  cityElement.textContent = data.city;
+  tempElement.textContent = data.temp + ' °C';
+  conditionElement.textContent = data.condition;
+  rangeElement.textContent = data.minTemp + ' تا ' + data.maxTemp;
+}
+
+// ۵) فراخوانی
+showWeather(tehran);</code></pre>
+                </figure>
+
+                <p>برای نمایش تبریز فقط فراخوانی را به <code>showWeather(tabriz);</code> تغییر بده.</p>
+
+                <p>جریان اجرا:</p>
+                <ol>
+                    <li>دو آبجکت ساخته می‌شوند و تابع فقط تعریف می‌شود.</li>
+                    <li><code>showWeather(tehran)</code> تابع را اجرا می‌کند و <code>tehran</code> در پارامتر <code>data</code> قرار می‌گیرد.</li>
+                    <li>چهار عنصر با <code>querySelector</code> پیدا می‌شوند.</li>
+                    <li>با <code>textContent</code> مقدار ویژگی‌های <code>data</code> در عناصر نوشته می‌شود.</li>
+                </ol>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>علامت</th>
+                                <th>علت احتمالی</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>متنی در صفحه ظاهر نمی‌شود</td>
+                                <td>تابع تعریف شده ولی فراخوانی نشده است</td>
+                            </tr>
+                            <tr>
+                                <td>خطای <code>Cannot set properties of null</code></td>
+                                <td>id در <code>querySelector</code> با HTML یکی نیست، یا <code>&lt;script&gt;</code> بالای عناصر است</td>
+                            </tr>
+                            <tr>
+                                <td>متن <code>undefined</code> در صفحه</td>
+                                <td>نام ویژگی اشتباه است، مثلاً <code>data.temprature</code></td>
+                            </tr>
+                            <tr>
+                                <td>به جای مقدار، نام ویژگی نوشته می‌شود</td>
+                                <td>کوتیشن اضافه، مثل <code>'data.city'</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ----- جمع‌بندی هفته ----- -->
+            <section class="topic">
+                <h3>جمع‌بندی هفته اول</h3>
+                <ul>
+                    <li><code>Object</code>: اطلاعات مرتبط را با کلید و مقدار در یک جعبه جمع می‌کند.</li>
+                    <li><code>Property</code>: هر جفت کلید و مقدار. خواندن با <code>obj.key</code> و تغییر با <code>obj.key = value</code>.</li>
+                    <li><code>Function</code>: تعریف اجرا نمی‌کند، فراخوانی با <code>()</code> اجرا می‌کند، <code>return</code> نتیجه را برمی‌گرداند.</li>
+                    <li><code>Parameter</code>: ورودی تابع. آرگومان مقدار واقعی در فراخوانی است.</li>
+                    <li><code>querySelector</code>: عنصر را با <code>#id</code>، <code>.class</code> یا نام تگ پیدا می‌کند و در صورت نبودن <code>null</code> می‌دهد.</li>
+                    <li><code>textContent</code>: متن عنصر را می‌خواند یا جایگزین می‌کند.</li>
+                </ul>
+                <p class="note"><strong>منطق کلی:</strong> داده (<code>Object</code>) ← منطق تکرارپذیر (<code>Function</code> و <code>Parameter</code>) ← نمایش (<code>querySelector</code> و <code>textContent</code>).</p>
+            </section>
+        </article>
+    </main>
+    <footer class="page-footer">
+        <a class="to-top" href="#" aria-label="بازگشت به بالای صفحه">↑</a>
+    </footer>
+</body>
+</html>
