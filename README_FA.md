@@ -28,27 +28,35 @@ Weather App یک رابط کاربری ساده برای نمایش اطلاعا
 
 ```text
 weather-app/
-│
 ├── css/
 │   ├── reset.css
 │   ├── style_index.css
 │   └── style_learning.css
-│
 ├── font/
 │   └── Vazirmatn[wght].woff2
-│
 ├── js/
 │   └── app.js
-│
 ├── pic/
-│   ├── location.svg
-│   └── weather.svg
-│
+│   ├── 01_location.svg
+│   ├── 02_location_blue.svg
+│   ├── 03_Sun_cloud_angled_rain_optimized.svg
+│   ├── 04_calender.svg
+│   ├── 05_Cloud_3_zap_optimized.svg
+│   ├── 06_Cloud_angled_rain_optimized.svg
+│   ├── 07_Cloud_little_rain_optimized.svg
+│   ├── 08_Cloud_mid_rain_optimized.svg
+│   ├── 09_Sun_cloud_hailstone_optimized.svg
+│   ├── 10_Sun_cloud_mid_rain_optimized.svg
+│   └── 11_header_learning.jpeg
 ├── index.html
 ├── learning.html
 ├── LICENSE
 ├── README_FA.md
-└── README.md
+├── README.md
+├── week00.html
+├── week01.html
+├── week02.html
+└── week03.html
 ```
 
 ## فناوری‌های استفاده‌شده
@@ -56,7 +64,7 @@ weather-app/
 <ul dir="rtl" style="text-align: right; list-style-position: inside; padding-right: 0;">
     <li><strong>HTML5:</strong> ساختاردهی صفحات اپلیکیشن و ژورنال یادگیری.</li>
     <li><strong>CSS3:</strong> طراحی ظاهری، چیدمان، Flexbox، متغیرهای CSS و استایل‌دهی.</li>
-    <li><strong>JavaScript:</strong> کار با متغیرها، آبجکت‌ها، توابع و دست‌کاری DOM.</li>
+    <li><strong>JavaScript:</strong> کار با متغیرها، آبجکت‌ها، آرایه‌ها، توابع، حلقه‌ها، دست‌کاری DOM، رویدادها، برنامه‌نویسی ناهمگام، درخواست‌های API و مدیریت خطاها.</li>
     <li><strong>Local Font:</strong> استفاده از فونت محلی وزیرمتن برای نمایش متون فارسی.</li>
     <li><strong>SVG:</strong> استفاده از تصاویر برداری مقیاس‌پذیر برای آیکون‌های آب‌وهوا و موقعیت مکانی.</li>
     <li><strong>Git و GitHub:</strong> مدیریت نسخه‌ها و نگهداری پروژه.</li>
@@ -69,7 +77,8 @@ weather-app/
 - استفاده از فونت محلی وزیرمتن.
 - فایل‌های CSS جداگانه برای صفحه اصلی و ژورنال یادگیری.
 - نمایش اطلاعات آب‌وهوا با استفاده از JavaScript.
-- صفحه اختصاصی برای مستندسازی مسیر یادگیری و پیشرفت برنامه‌نویسی.
+- ژورنال یادگیری اختصاصی با صفحات جداگانه برای هر هفته.
+- امکان جابه‌جایی بین درس‌های هفتگی و اپلیکیشن اصلی آب‌وهوا.
 
 ## ژورنال یادگیری (Learning Journal)
 
@@ -133,6 +142,24 @@ weather-app/
 
 ساخت پویای کارت‌های آب‌وهوا بر اساس آرایه‌ای از آبجکت‌های شهرها و نمایش آن‌ها با کلیک کاربر روی یک دکمه.
 
+### هفته سوم — Fetch، Promise، Async/Await و مدیریت خطاها
+
+**موضوعات: کار با APIها و برنامه‌نویسی ناهمگام در JavaScript**
+
+- آشنایی با ارتباط بین کلاینت و سرور و مفهوم درخواست‌های API.
+- دریافت اطلاعات از APIهای خارجی با استفاده از `fetch()`.
+- آشنایی با عملیات ناهمگام و مفهوم Promise.
+- شناخت وضعیت‌های Promise شامل `Pending`، `Fulfilled` و `Rejected`.
+- مدیریت Promise با استفاده از متدهای `then()`، `catch()` و `finally()`.
+- نوشتن کدهای ناهمگام با استفاده از `async` و `await`.
+- بررسی پاسخ‌های HTTP با استفاده از `response.ok` و `response.status`.
+- مدیریت خطاهای شبکه و HTTP با استفاده از `try`، `catch` و `throw`.
+- تبدیل پاسخ‌های JSON به آبجکت‌های JavaScript با استفاده از `response.json()`.
+- بررسی درخواست‌ها و پاسخ‌ها از طریق تب Network در ابزارهای توسعه مرورگر.
+
+**کاربرد عملی:**
+
+دریافت اطلاعات آب‌وهوا برای چند شهر از API سایت Open-Meteo، ساخت پویای کارت‌های آب‌وهوا و مدیریت وضعیت‌های بارگذاری و خطا.
 
 ## اهداف پروژه
 

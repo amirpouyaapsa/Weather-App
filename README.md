@@ -39,11 +39,24 @@ weather-app/
 │   └── app.js
 │
 ├── pic/
-│   ├── location.svg
-│   └── weather.svg
+│   ├── 01_location.svg
+│   ├── 02_location_blue.svg
+│   ├── 03_Sun_cloud_angled_rain_optimized.svg
+│   ├── 04_calender.svg
+│   ├── 05_Cloud_3_zap_optimized.svg
+│   ├── 06_Cloud_angled_rain_optimized.svg
+│   ├── 07_Cloud_little_rain_optimized.svg
+│   ├── 08_Cloud_mid_rain_optimized.svg
+│   ├── 09_Sun_cloud_hailstone_optimized.svg
+│   ├── 10_Sun_cloud_mid_rain_optimized.svg
+│   └── 11_header_learning.jpeg
 │
 ├── index.html
 ├── learning.html
+├── week00.html
+├── week01.html
+├── week02.html
+├── week03.html
 ├── LICENSE
 ├── README_FA.md
 └── README.md
@@ -53,7 +66,7 @@ weather-app/
 
 - **HTML5:** Structuring the application and learning journal pages.
 - **CSS3:** Styling, layout, Flexbox, CSS variables, and visual design.
-- **JavaScript:** Working with variables, objects, functions, and DOM manipulation.
+- **JavaScript:** Working with variables, objects, arrays, functions, loops, DOM manipulation, events, asynchronous programming, API requests, and error handling.
 - **Vazirmatn:** A local Persian typeface used for typography.
 - **SVG:** Scalable vector graphics for weather and location icons.
 - **Git & GitHub:** Version control and project management.
@@ -65,7 +78,8 @@ weather-app/
 - Local Vazirmatn font integration.
 - Separate CSS files for the main application and learning journal.
 - JavaScript-based rendering of weather information.
-- A dedicated learning journal to document programming concepts and progress.
+- A dedicated learning journal with separate pages for each learning week.
+- Navigation between weekly lessons and the main weather application.
 
 ## Learning Journal
 
@@ -126,6 +140,25 @@ Implementing the `renderCurrent(data)` function to display weather information f
 **Practical Application:**
 
 Building weather cards dynamically from an array of city objects and displaying them when the user clicks a button.
+
+### Week 3 — Fetch, Promises, Async/Await, and Error Handling
+
+**Topics: Working with APIs and Asynchronous JavaScript**
+
+- Understanding client-server communication and API requests.
+- Fetching data from external APIs using `fetch()`.
+- Understanding asynchronous operations and Promises.
+- Working with Promise states: `Pending`, `Fulfilled`, and `Rejected`.
+- Handling Promises using `then()`, `catch()`, and `finally()`.
+- Writing asynchronous code using `async` and `await`.
+- Checking HTTP responses using `response.ok` and `response.status`.
+- Handling network and HTTP errors using `try`, `catch`, and `throw`.
+- Converting JSON responses into JavaScript objects using `response.json()`.
+- Inspecting requests and responses using the browser's Network tab.
+
+**Practical Application:**
+
+Fetching weather data for multiple cities from the Open-Meteo API, dynamically creating weather cards, and handling loading and error states.
 
 ## Project Goals
 
