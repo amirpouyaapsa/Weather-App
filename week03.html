@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هفته سوم</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style_learning.css">
+</head>
+<body>
+    <header class="page-header">
+        <nav class="main-nav" aria-label="منوی اصلی">
+            <ul class="nav-list">
+                <li><a class="nav-link active" href="week00.html" aria-current="page">هفته صفر</a></li>
+                <li><a class="nav-link" href="week01.html">هفته اول</a></li>
+                <li><a class="nav-link" href="week02.html">هفته دوم</a></li>
+                <li><a class="nav-link" href="week03.html">هفته سوم</a></li>
+                <li><a class="nav-link nav-back" href="index.html">بازگشت به برنامه آب و هوا</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="journal">
+        <article class="week" id="week-3">
+
+            <!-- عنوان هفته -->
+            <header class="week-head">
+                <p class="week-label">هفته سوم</p>
+                <h2>دریافت داده از سرور و مدیریت خطا</h2>
+            </header>
+
+            <!-- ----- نقشه این هفته ----- -->
+            <section class="topic">
+                <h3>نقشه این هفته</h3>
+                <p>تا اینجا داده‌های آب‌وهوا را خودمان داخل کد نوشته بودیم. در برنامه واقعی داده از سرور می‌آید. API نمونه: سرویس رایگان و بدون کلید Open-Meteo.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>مشکل</th>
+                                <th>راه‌حل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>داده را از اینترنت چطور بگیرم؟</td>
+                                <td><code>Fetch</code></td>
+                            </tr>
+                            <tr>
+                                <td>داده دیر می‌رسد، برنامه چطور منتظر بماند؟</td>
+                                <td><code>Promise</code></td>
+                            </tr>
+                            <tr>
+                                <td>کد منتظرمانده را چطور ساده بنویسم؟</td>
+                                <td><code>async / await</code></td>
+                            </tr>
+                            <tr>
+                                <td>سرور خطا بدهد چطور بفهمم؟</td>
+                                <td><code>response.ok</code> و Status Code</td>
+                            </tr>
+                            <tr>
+                                <td>هر نوع خطا را چطور مدیریت کنم؟</td>
+                                <td><code>try / catch</code></td>
+                            </tr>
+                            <tr>
+                                <td>ببینم چه چیزی ارسال و دریافت شد؟</td>
+                                <td>تب Network</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ----- بخش ۱: Fetch ----- -->
+            <section class="topic">
+                <h3>۱. دریافت داده با <code>Fetch</code></h3>
+
+                <p>Fetch از داخل کد به یک آدرس اینترنتی درخواست می‌فرستد و پاسخ می‌گیرد، همان کاری که مرورگر هنگام باز کردن یک سایت می‌کند.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اصطلاح</th>
+                                <th>تعریف ساده</th>
+                                <th>مثال رستوران</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>سرور</td>
+                                <td>کامپیوتری در اینترنت که داده دارد و جواب می‌دهد</td>
+                                <td>آشپزخانه</td>
+                            </tr>
+                            <tr>
+                                <td>کلاینت</td>
+                                <td>برنامه‌ای که درخواست می‌فرستد، مثل مرورگر تو</td>
+                                <td>مشتری</td>
+                            </tr>
+                            <tr>
+                                <td>درخواست و پاسخ</td>
+                                <td>پیامی که می‌فرستی و پیامی که سرور برمی‌گرداند</td>
+                                <td>سفارش و غذا</td>
+                            </tr>
+                            <tr>
+                                <td>API</td>
+                                <td>روش تعریف‌شده سرور برای درخواست داده</td>
+                                <td>منوی رستوران</td>
+                            </tr>
+                            <tr>
+                                <td>URL و Endpoint</td>
+                                <td>URL آدرس کامل است. Endpoint مسیر یک کار مشخص است، مثل <code>/v1/forecast</code></td>
+                                <td>آدرس رستوران و یک غذا در منو</td>
+                            </tr>
+                            <tr>
+                                <td>JSON</td>
+                                <td>قالب متنی داده، شبیه آبجکت جاوااسکریپت</td>
+                                <td>ظرف تحویل غذا</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <figure class="code-block">
+                    <figcaption>ساختار URL</figcaption>
+                    <pre><code>https://api.open-meteo.com/v1/forecast?latitude=35.69&amp;longitude=51.39&amp;current_weather=true</code></pre>
+                </figure>
+
+                <ul>
+                    <li><code>https://</code> پروتکل و <code>api.open-meteo.com</code> دامنه سرور است.</li>
+                    <li><code>/v1/forecast</code> Endpoint است و پیش‌بینی را می‌خواهد.</li>
+                    <li>بعد از <code>?</code> پارامترها می‌آیند و با <code>&amp;</code> جدا می‌شوند.</li>
+                </ul>
+
+                <figure class="code-block">
+                    <pre><code>let url = 'https://api.open-meteo.com/v1/forecast?latitude=35.69&amp;longitude=51.39&amp;current_weather=true';
+
+fetch(url)                                // ارسال درخواست
+  .then((response) =&gt; response.json())   // تبدیل بدنه JSON به آبجکت
+  .then((data) =&gt; {
+    console.log(data.current_weather.temperature);
+  });</code></pre>
+                </figure>
+
+                <p><code>data</code> یک آبجکت است و دما با دسترسی تو در توی هفته اول خوانده می‌شود: <code>data.current_weather.temperature</code>. این API نام شهر نمی‌دهد و فقط مختصات می‌گیرد.</p>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li><code>let data = fetch(url)</code> داده نمی‌دهد و یک Promise می‌دهد.</li>
+                    <li><code>response</code> خودش داده نیست. باید با <code>response.json()</code> به آبجکت تبدیل شود.</li>
+                    <li>داده فقط داخل <code>then</code> در دسترس است.</li>
+                    <li>آدرس بدون <code>https://</code> نسبی حساب می‌شود.</li>
+                    <li>باز کردن فایل HTML مستقیم از دیسک ممکن است به خاطر محدودیت امنیتی CORS جواب نگیرد. از Live Server استفاده کن.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۲: Promise ----- -->
+            <section class="topic">
+                <h3>۲. <code>Promise</code> و عملیات ناهمگام</h3>
+
+                <p>در کد همگام هر خط باید تمام شود تا خط بعدی شروع شود، مثل صف نانوایی. در کد ناهمگام کار زمان‌بر شروع می‌شود ولی برنامه منتظرش نمی‌ماند، مثل سفارش غذا که سر میز می‌نشینی تا بیاورند. Promise یک قول برای نتیجه در آینده است، مثل قبض شماره‌دار رستوران.</p>
+
+                <figure class="code-block">
+                    <pre><code>console.log('۱) شروع');
+
+fetch(url)
+  .then((response) =&gt; response.json())
+  .then((data) =&gt; {
+    console.log('۳) داده رسید');
+  });
+
+console.log('۲) پایان کد');   // قبل از ۳ چاپ می‌شود</code></pre>
+                </figure>
+
+                <p>خط ۲ قبل از ۳ چاپ می‌شود، چون جاوااسکریپت منتظر پاسخ نمی‌ماند. این مهم‌ترین نکته ناهمگام است.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>وضعیت Promise</th>
+                                <th>معنی</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>Pending</code></td>
+                                <td>هنوز نتیجه‌ای نیست</td>
+                            </tr>
+                            <tr>
+                                <td><code>Fulfilled</code></td>
+                                <td>موفق شد و مقدار دارد</td>
+                            </tr>
+                            <tr>
+                                <td><code>Rejected</code></td>
+                                <td>شکست خورد و دلیل خطا دارد</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><code>fetch</code> بلافاصله یک Promise در حالت Pending برمی‌گرداند. سه متد برای واکنش به آن داریم:</p>
+
+                <figure class="code-block">
+                    <pre><code>fetch(url)
+  .then((response) =&gt; response.json())
+  .then((data) =&gt; {
+    tempBox.textContent = data.current_weather.temperature + ' °C';
+  })
+  .catch((error) =&gt; {
+    status.textContent = 'خطا در دریافت اطلاعات';
+  })
+  .finally(() =&gt; {
+    console.log('درخواست تمام شد');
+  });</code></pre>
+                </figure>
+
+                <ul>
+                    <li><code>then</code> هنگام موفقیت، <code>catch</code> هنگام شکست و <code>finally</code> در هر دو حالت اجرا می‌شود.</li>
+                    <li>مقدار بازگشتی هر <code>then</code> ورودی <code>then</code> بعدی است. به این کار زنجیره‌سازی می‌گویند.</li>
+                    <li><code>response.json()</code> هم یک Promise است، چون خواندن بدنه پاسخ زمان می‌برد.</li>
+                    <li>خطا در هر نقطه زنجیره مستقیم به نزدیک‌ترین <code>catch</code> می‌رود.</li>
+                </ul>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>کدی که بعد از <code>fetch</code> می‌نویسی قبل از رسیدن داده اجرا می‌شود.</li>
+                    <li>استفاده از داده بیرون از <code>then</code> مقدار <code>undefined</code> می‌دهد.</li>
+                    <li>در <code>then</code> با آکولاد باید <code>return</code> را صریح بنویسی، وگرنه <code>then</code> بعدی <code>undefined</code> می‌گیرد.</li>
+                    <li>بدون <code>catch</code>، خطا در کنسول به صورت <code>Uncaught (in promise)</code> می‌آید.</li>
+                    <li><code>then</code> داخل <code>then</code> نگذار. به جای آن زنجیره بنویس.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۳: async / await ----- -->
+            <section class="topic">
+                <h3>۳. <code>async / await</code></h3>
+
+                <p>زنجیره <code>then</code> با زیاد شدن مراحل سخت خوانده می‌شود. <code>async/await</code> همان Promise را با نگارش خط‌به‌خط می‌نویسد و جایگزین آن نیست. <code>async</code> کنار <code>function</code> می‌آید. <code>await</code> جلوی یک Promise می‌آید و یعنی «همین‌جا صبر کن تا نتیجه برسد». فقط همان تابع مکث می‌کند، نه کل برنامه.</p>
+
+                <figure class="code-block">
+                    <pre><code>let button = document.querySelector('#showBtn');
+let tempBox = document.querySelector('#temp');
+
+async function loadWeather() {
+  tempBox.textContent = 'در حال دریافت...';
+
+  let response = await fetch(url);      // تابع اینجا مکث می‌کند
+  let data = await response.json();
+
+  tempBox.textContent = data.current_weather.temperature + ' °C';
+}
+
+button.addEventListener('click', loadWeather);</code></pre>
+                </figure>
+
+                <p>داخل <code>for...of</code> هم <code>await</code> درست کار می‌کند و شهرها به ترتیب و یکی‌یکی گرفته می‌شوند.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th><code>then()</code></th>
+                                <th><code>async/await</code></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>سبک</td>
+                                <td>زنجیره‌ای</td>
+                                <td>خط‌به‌خط</td>
+                            </tr>
+                            <tr>
+                                <td>مدیریت خطا</td>
+                                <td><code>.catch()</code></td>
+                                <td><code>try/catch</code></td>
+                            </tr>
+                            <tr>
+                                <td>محدودیت</td>
+                                <td>ندارد</td>
+                                <td><code>await</code> فقط داخل تابع <code>async</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li><code>await</code> بیرون از تابع <code>async</code> خطای <code>await is only valid in async functions</code> می‌دهد.</li>
+                    <li>بدون <code>await</code> قبل از <code>fetch</code>، <code>response</code> یک Promise است و <code>response.json</code> تعریف‌نشده است.</li>
+                    <li>بدون <code>await</code> قبل از <code>response.json()</code>، <code>data</code> یک Promise است.</li>
+                    <li>تابع <code>async</code> همیشه یک Promise برمی‌گرداند. <code>let x = getWeather()</code> مقدار نمی‌دهد.</li>
+                    <li>تعریف تابع <code>async</code> کافی نیست. باید صدایش بزنی یا به رویداد وصلش کنی.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۴: response.ok ----- -->
+            <section class="topic">
+                <h3>۴. <code>response.ok</code> و Status Code</h3>
+
+                <p>هر پاسخ یک کد وضعیت سه‌رقمی دارد، مثل پیامک بانک که می‌گوید «تراکنش موفق» یا «موجودی ناکافی». <code>response.status</code> خود عدد است. <code>response.ok</code> برای کدهای 200 تا 299 برابر <code>true</code> است و در غیر این صورت <code>false</code>.</p>
+
+                <p>سرور حتی وقتی می‌گوید «پیدا نشد» هم پاسخی برمی‌گرداند و برای Fetch این یک پاسخ معتبر است. مثل تماس با رستوران که گارسون می‌گوید «این غذا موجود نیست». تماس قطع نشد، ولی جواب منفی بود.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>خطای شبکه</th>
+                                <th>خطای HTTP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>چه شد؟</td>
+                                <td>ارتباط برقرار نشد، مثل قطع اینترنت</td>
+                                <td>ارتباط برقرار شد ولی سرور پاسخ منفی داد</td>
+                            </tr>
+                            <tr>
+                                <td>وضعیت Promise</td>
+                                <td><code>Rejected</code></td>
+                                <td><code>Fulfilled</code></td>
+                            </tr>
+                            <tr>
+                                <td>وارد <code>catch</code> می‌شود؟</td>
+                                <td>بله</td>
+                                <td>خیر، مگر خودت <code>throw</code> کنی</td>
+                            </tr>
+                            <tr>
+                                <td>روش تشخیص</td>
+                                <td><code>catch</code></td>
+                                <td><code>response.ok</code> یا <code>response.status</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>کد</th>
+                                <th>معنی</th>
+                                <th><code>response.ok</code></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>200</td>
+                                <td>موفق</td>
+                                <td><code>true</code></td>
+                            </tr>
+                            <tr>
+                                <td>400</td>
+                                <td>درخواست اشتباه است</td>
+                                <td><code>false</code></td>
+                            </tr>
+                            <tr>
+                                <td>401</td>
+                                <td>هویت ناشناخته، مثلاً کلید API نبود یا نامعتبر است</td>
+                                <td><code>false</code></td>
+                            </tr>
+                            <tr>
+                                <td>403</td>
+                                <td>هویت معلوم است ولی اجازه دسترسی نداری</td>
+                                <td><code>false</code></td>
+                            </tr>
+                            <tr>
+                                <td>404</td>
+                                <td>آدرس یا منبع پیدا نشد</td>
+                                <td><code>false</code></td>
+                            </tr>
+                            <tr>
+                                <td>500</td>
+                                <td>خود سرور مشکل دارد</td>
+                                <td><code>false</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>به صورت گروه: 2xx موفق، 4xx تقصیر درخواست تو، 5xx مشکل از سرور.</p>
+
+                <figure class="code-block">
+                    <pre><code>let response = await fetch(url);
+
+if (!response.ok) {   // اگر ok نبود
+  throw new Error('خطای سرور: ' + response.status);
+}
+
+let data = await response.json();   // فقط بعد از بررسی ok</code></pre>
+                </figure>
+
+                <p class="note"><strong>نکته:</strong> <code>response.ok</code> را همیشه قبل از <code>response.json()</code> بررسی کن. بدنه پاسخ خطا معمولاً ساختار داده مورد انتظار را ندارد و برنامه با <code>undefined</code> خطای گیج‌کننده می‌دهد.</p>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>پاسخ 404 و 500 وارد <code>catch</code> نمی‌شود.</li>
+                    <li><code>ok</code> یک ویژگی است، نه تابع. <code>response.ok()</code> با پرانتز خطا است.</li>
+                    <li><code>ok</code> فقط <code>true/false</code> است و <code>status</code> عدد دقیق را می‌دهد.</li>
+                    <li>201 خطا نیست. هر کد 200 تا 299 موفق است.</li>
+                    <li>به کاربر پیام ساده بده، مثل «شهر پیدا نشد»، و کد را در کنسول چاپ کن.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۵: try / catch ----- -->
+            <section class="topic">
+                <h3>۵. <code>try / catch</code> و مدیریت خطا</h3>
+
+                <p>خطای مدیریت‌نشده برنامه را متوقف می‌کند. <code>try</code> کد را امتحان می‌کند. اگر خطا بدهد، به جای از کار افتادن، اجرا به <code>catch</code> می‌پرد. <code>finally</code> اختیاری است و همیشه اجرا می‌شود. مثل تور با راهنما که اگر مسیر اصلی بسته بود، برنامه جایگزین دارد.</p>
+
+                <figure class="code-block">
+                    <pre><code>try {
+  console.log('شروع');
+  let city = null;
+  console.log(city.name);   // خطا، null ویژگی ندارد
+  console.log('این خط اجرا نمی‌شود');
+} catch (error) {
+  console.log('خطا: ' + error.message);   // message پیام متنی خطا است
+} finally {
+  console.log('پایان');                   // همیشه اجرا می‌شود
+}</code></pre>
+                </figure>
+
+                <p>با <code>throw new Error('پیام')</code> خودت خطا می‌سازی و اجرا مثل یک خطای واقعی به نزدیک‌ترین <code>catch</code> می‌رود. در تابع <code>async</code>، سه نوع خطا به یک <code>catch</code> می‌رسند:</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>سناریو</th>
+                                <th>چگونه به <code>catch</code> می‌رسد</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>اینترنت قطع است</td>
+                                <td><code>await fetch</code> خودش خطا پرتاب می‌کند</td>
+                            </tr>
+                            <tr>
+                                <td>آدرس 404 داد</td>
+                                <td>ما با <code>throw new Error</code> پرتاب می‌کنیم</td>
+                            </tr>
+                            <tr>
+                                <td>JSON خراب بود</td>
+                                <td><code>await response.json()</code> خودش خطا پرتاب می‌کند</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li><code>try/catch</code> خطای HTTP را خودکار نمی‌گیرد. باید <code>response.ok</code> را بررسی کنی و <code>throw</code> بنویسی.</li>
+                    <li>بدون <code>try/catch</code> در تابع <code>async</code>، خطا به صورت <code>Uncaught (in promise)</code> می‌آید و کاربر چیزی نمی‌فهمد.</li>
+                    <li>پیام فنی را به کاربر نشان نده. آن را با <code>console.log(error.message)</code> ثبت کن.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۶: Network ----- -->
+            <section class="topic">
+                <h3>۶. تب Network مرورگر</h3>
+
+                <p>درخواست‌ها پشت صحنه اتفاق می‌افتند. تب Network در Developer Tools فهرست همه درخواست‌ها و پاسخ‌ها را نشان می‌دهد، مثل رسید و فاکتور یک خرید. با <code>F12</code> یا <code>Ctrl + Shift + I</code> (در مک <code>Cmd + Option + I</code>) باز می‌شود.</p>
+
+                <ol>
+                    <li>تب Network را قبل از انجام کار باز کن، چون فقط درخواست‌های بعد از باز شدن ثبت می‌شوند.</li>
+                    <li>فیلتر Fetch/XHR را بزن تا فقط درخواست‌های جاوااسکریپت دیده شوند.</li>
+                    <li>کاری را که درخواست می‌فرستد انجام بده، مثلاً کلیک دکمه.</li>
+                    <li>روی درخواست کلیک کن تا زبانه‌ها باز شوند.</li>
+                </ol>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>زبانه</th>
+                                <th>چه چیزی نشان می‌دهد</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Headers</td>
+                                <td>آدرس کامل، متد (<code>GET</code> یعنی دریافت داده) و Status</td>
+                            </tr>
+                            <tr>
+                                <td>Payload</td>
+                                <td>آنچه فرستاده‌ای، مثل پارامترهای URL</td>
+                            </tr>
+                            <tr>
+                                <td>Preview</td>
+                                <td>پاسخ به صورت درخت مرتب. مسیر داده را برای کدت از اینجا بخوان</td>
+                            </tr>
+                            <tr>
+                                <td>Response</td>
+                                <td>متن خام پاسخ</td>
+                            </tr>
+                            <tr>
+                                <td>Timing</td>
+                                <td>مدت زمان درخواست</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>علامت</th>
+                                <th>کجا ببین</th>
+                                <th>علت محتمل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>سطری در Network نیست</td>
+                                <td>Console</td>
+                                <td>کد به <code>fetch</code> نرسیده یا قبل از آن خطا رخ داده</td>
+                            </tr>
+                            <tr>
+                                <td>Status 404</td>
+                                <td>Request URL</td>
+                                <td>آدرس یا Endpoint اشتباه</td>
+                            </tr>
+                            <tr>
+                                <td>Status 400</td>
+                                <td>Response و Payload</td>
+                                <td>پارامتر اشتباه یا ناقص</td>
+                            </tr>
+                            <tr>
+                                <td>Status 401 یا 403</td>
+                                <td>Response</td>
+                                <td>کلید API نبود یا اجازه نیست</td>
+                            </tr>
+                            <tr>
+                                <td>Status 500</td>
+                                <td>Response</td>
+                                <td>مشکل از سرور است، بعداً تلاش کن</td>
+                            </tr>
+                            <tr>
+                                <td><code>(failed)</code> بدون Status</td>
+                                <td>Console</td>
+                                <td>قطع اینترنت، دامنه اشتباه یا CORS</td>
+                            </tr>
+                            <tr>
+                                <td>Status 200 ولی صفحه خالی</td>
+                                <td>Preview و Console</td>
+                                <td>کد نمایش یا مسیر داده اشتباه است</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="note"><strong>نکته:</strong> Console می‌گوید «کد من چه کرد؟» و Network می‌گوید «چه چیزی ارسال و دریافت شد؟». Status 200 یعنی درخواست درست است و مشکل در کد تو است. گزینه Offline در بالای تب Network برای تست <code>catch</code> بدون قطع واقعی اینترنت عالی است.</p>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>باز کردن Network بعد از ارسال درخواست: چیزی ثبت نشده است. تب را باز کن و دوباره اجرا کن.</li>
+                    <li>فیلتر روی JS یا Img باشد، <code>fetch</code> دیده نمی‌شود. روی Fetch/XHR یا All بگذار.</li>
+                    <li>مسیر داده را حدس نزن. همیشه از Preview ببین.</li>
+                    <li>هنگام فرستادن عکس برای کمک، کلید API خصوصی را پنهان کن.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۷: پروژه آب‌وهوا ----- -->
+            <section class="topic">
+                <h3>۷. پروژه آب‌وهوا: کنار هم گذاشتن مفاهیم</h3>
+
+                <p>با کلیک روی دکمه، آب‌وهوای چند شهر از API گرفته می‌شود و برای هر شهر یک کارت ساخته می‌شود، همراه با مدیریت خطا.</p>
+
+                <figure class="code-block">
+                    <figcaption>HTML</figcaption>
+                    <pre><code>&lt;button id="loadBtn"&gt;دریافت آب‌وهوا&lt;/button&gt;
+&lt;p id="message"&gt;&lt;/p&gt;
+&lt;div id="cards"&gt;&lt;/div&gt;
+
+&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+                </figure>
+
+                <figure class="code-block">
+                    <figcaption>script.js</figcaption>
+                    <pre><code>// ۱) داده: آرایه‌ای از آبجکت‌ها
+let cities = [
+  { city: 'تهران', lat: 35.69, lon: 51.39 },
+  { city: 'تبریز', lat: 38.08, lon: 46.29 },
+  { city: 'شیراز', lat: 29.59, lon: 52.58 }
+];
+
+// ۲) ساخت آدرس درخواست از مختصات
+function buildUrl(lat, lon) {
+  return 'https://api.open-meteo.com/v1/forecast?latitude=' + lat +
+         '&amp;longitude=' + lon + '&amp;current_weather=true';
+}
+
+// ۳) ساخت یک کارت
+function createCard(cityName, weather) {
+  let card = document.createElement('div');
+  card.className = 'card';
+
+  let title = document.createElement('h3');
+  title.textContent = cityName;
+
+  let temp = document.createElement('p');
+  temp.textContent = weather.temperature + ' °C';
+
+  let wind = document.createElement('p');
+  wind.textContent = 'باد: ' + weather.windspeed + ' km/h';
+
+  card.append(title, temp, wind);
+  return card;
+}
+
+// ۴) دریافت داده یک شهر
+async function fetchWeather(item) {
+  let response = await fetch(buildUrl(item.lat, item.lon));
+
+  if (!response.ok) {
+    throw new Error('خطای سرور برای ' + item.city + ': ' + response.status);
+  }
+
+  let data = await response.json();
+  return data.current_weather;
+}
+
+// ۵) تابع اصلی
+async function loadAll() {
+  let message = document.querySelector('#message');
+  let container = document.querySelector('#cards');
+
+  try {
+    message.textContent = 'در حال دریافت...';
+    container.textContent = '';   // پاک کردن کارت‌های قبلی
+
+    for (let item of cities) {
+      let weather = await fetchWeather(item);
+      container.append(createCard(item.city, weather));
+    }
+
+    message.textContent = '';
+  } catch (error) {
+    message.textContent = 'دریافت اطلاعات ناموفق بود. دوباره تلاش کن.';
+    console.log(error.message);
+  } finally {
+    console.log('درخواست‌ها تمام شد');
+  }
+}
+
+// ۶) اتصال به کلیک دکمه
+let button = document.querySelector('#loadBtn');
+button.addEventListener('click', loadAll);</code></pre>
+                </figure>
+
+                <p>جریان اجرا:</p>
+                <ol>
+                    <li>صفحه باز می‌شود، توابع تعریف و شنونده وصل می‌شود. هنوز درخواستی ارسال نشده است.</li>
+                    <li>کاربر کلیک می‌کند و پیام «در حال دریافت» فوراً نشان داده می‌شود.</li>
+                    <li>برای هر شهر، <code>fetchWeather</code> درخواست می‌فرستد و <code>loadAll</code> مکث می‌کند، ولی صفحه آزاد است.</li>
+                    <li>پاسخ می‌رسد، <code>response.ok</code> بررسی می‌شود و داده به آبجکت تبدیل می‌شود.</li>
+                    <li>کارت ساخته و با <code>append</code> نمایش داده می‌شود.</li>
+                    <li>اگر در هر مرحله خطا رخ دهد، اجرا به <code>catch</code> می‌پرد و پیام ساده نمایش داده می‌شود.</li>
+                </ol>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>تست</th>
+                                <th>روش</th>
+                                <th>نتیجه مورد انتظار</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>قطع اینترنت</td>
+                                <td>گزینه Offline در Network را فعال کن و کلیک کن</td>
+                                <td>سطر قرمز بدون Status، پیام خطا در صفحه و <code>Failed to fetch</code> در کنسول</td>
+                            </tr>
+                            <tr>
+                                <td>خطای 404</td>
+                                <td>در <code>buildUrl</code> موقتاً <code>forecast</code> را غلط کن</td>
+                                <td>Status 404 و پیام خطا در صفحه</td>
+                            </tr>
+                            <tr>
+                                <td>مسیر داده غلط</td>
+                                <td>به جای <code>weather.temperature</code> بنویس <code>weather.temp</code></td>
+                                <td>Status 200 ولی کارت <code>undefined °C</code> دارد. مشکل در کد است، نه شبکه</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ----- جمع‌بندی هفته ----- -->
+            <section class="topic">
+                <h3>جمع‌بندی هفته سوم</h3>
+                <ul>
+                    <li><code>fetch</code> درخواست می‌فرستد و Promise برمی‌گرداند. نتیجه فوری نیست.</li>
+                    <li>Promise سه وضعیت دارد: <code>Pending</code>، <code>Fulfilled</code> و <code>Rejected</code>. با <code>then</code>، <code>catch</code> و <code>finally</code> به آن واکنش نشان می‌دهیم.</li>
+                    <li><code>async/await</code> همان Promise با نگارش خط‌به‌خط است.</li>
+                    <li><code>fetch</code> فقط برای خطای شبکه Rejected می‌شود. خطای HTTP را با <code>response.ok</code> و <code>throw</code> خودت به <code>catch</code> برسان.</li>
+                    <li><code>try/catch/finally</code> جلوی خراب شدن برنامه را می‌گیرد.</li>
+                    <li>تب Network نشان می‌دهد چه چیزی ارسال و دریافت شد.</li>
+                </ul>
+
+                <p class="note"><strong>منطق کلی:</strong> درخواست (<code>fetch</code>) ← انتظار (<code>await</code>) ← بررسی (<code>response.ok</code>) ← تبدیل (<code>json()</code>) ← استفاده (کارت و <code>textContent</code>) ← مدیریت خطا (<code>try/catch</code>) ← عیب‌یابی (Network).</p>
+
+                <h4>قوانین مرور</h4>
+                <ol>
+                    <li>نتیجه <code>fetch</code> فوری نیست. همیشه <code>await</code> یا <code>then</code> لازم است.</li>
+                    <li><code>await</code> فقط داخل تابع <code>async</code> کار می‌کند.</li>
+                    <li><code>response.ok</code> را قبل از <code>response.json()</code> بررسی کن.</li>
+                    <li>404 و 500 وارد <code>catch</code> نمی‌شوند و خودت باید <code>throw</code> کنی. قطع اینترنت خودکار وارد <code>catch</code> می‌شود.</li>
+                    <li>به کاربر پیام ساده بده و پیام فنی را در کنسول ثبت کن.</li>
+                    <li>هنگام مشکل اول Network را ببین: درخواست رفت؟ Status چیست؟ Preview چیست؟ بعد Console.</li>
+                </ol>
+            </section>
+        </article>
+    </main>
+    <footer class="page-footer">
+        <a class="to-top" href="#" aria-label="بازگشت به بالای صفحه">↑</a>
+    </footer>
+</body>
+</html>
