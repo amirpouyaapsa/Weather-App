@@ -11,7 +11,7 @@
 <body>
     <div class="weather">
         <header class="weather__header">
-            <div class="weather__date">سه‌شنبه ۱۴ شهریور</div>
+            <div class="weather__date">تاریخ امروز</div>
             <div class="weather__search">
                 <div class="weather__location">
                     <img src="pic/01_location.svg" alt="موقعیت مکانی">
@@ -47,7 +47,7 @@
         </header>
         <main class="weather__current">
             <div class="weather__icon">
-                <img src="pic/03_Sun cloud angled rain_optimized.svg" alt="آفتاب همراه با ابر و باران">
+                <img src="pic/snow.svg" alt="آفتاب همراه با ابر و باران">
             </div>
             <div class="weather__temperature" id="temperature"></div>
             <div class="weather__condition" id="condition"></div>
@@ -110,6 +110,10 @@
         <footer class="weather__footer">
             <a href="learning.html">مسیر یادگیری</a>
         </footer>
+    </div>
+    <div id="loading" class="loading" hidden>
+        <img src="pic/SpinnerGap.svg" alt="Loading">
+        <p id="loading-error" class="loading-error" hidden></p>
     </div>
 </body>
 </html>

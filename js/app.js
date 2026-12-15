@@ -50,6 +50,9 @@ const minTempEl = document.getElementById("min_temp");
 const mainIcon = document.querySelector(".weather__icon img");
 const dateEl = document.querySelector(".weather__date");
 const forecastItems = document.querySelectorAll(".weather__forecast-item");
+const loadingEl = document.getElementById("loading");
+const loadingError = document.getElementById("loading-error");
+
 
 const errorEl = document.createElement("div");
 errorEl.hidden = true;
@@ -71,17 +74,21 @@ function hideError() {
 }
 
 function showLoading() {
-  hideError();
-  temperatureEl.textContent = "در حال بارگذاری...";
-  conditionEl.textContent = "";
-  maxTempEl.textContent = "";
-  minTempEl.textContent = "";
-  forecastItems.forEach(function (item) {
-    item.style.opacity = "0.4";
-  });
+    hideError();
+    loadingEl.hidden = false;
+    loadingError.hidden = true;
+    loadingError.textContent = "";
+    document.querySelector(".weather__current").style.visibility = "hidden";
+    document.querySelector(".weather__forecast").style.visibility = "hidden";
+    dateEl.style.visibility = "hidden";
 }
 
 function showWeather(data) {
+  loadingEl.hidden = true;
+  document.querySelector(".weather__current").style.visibility = "visible";
+  document.querySelector(".weather__forecast").style.visibility = "visible";
+  dateEl.style.visibility = "visible";
+
   const info = getWeatherInfo(data.current.weather_code);
 
   temperatureEl.textContent = toFa(data.current.temperature_2m) + "°";
@@ -137,12 +144,14 @@ async function getWeather(cityName) {
     showWeather(data);
   } catch (error) {
     console.error(error);
+    loadingEl.hidden = false;
+    loadingEl.querySelector("img").hidden = true;
+    loadingError.textContent =
+        "دریافت اطلاعات ممکن نشد. اینترنت را بررسی کنید و دوباره تلاش کنید.";
+
+    loadingError.hidden = false;
     temperatureEl.textContent = "";
-    showError("دریافت اطلاعات ممکن نشد. اینترنت را بررسی کنید و دوباره شهر را انتخاب کنید.");
-    forecastItems.forEach(function (item) {
-      item.style.opacity = "1";
-    });
-  }
+}
 }
 
 function showSuggestions(text) {
