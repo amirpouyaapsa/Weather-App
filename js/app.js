@@ -53,34 +53,18 @@ const forecastItems = document.querySelectorAll(".weather__forecast-item");
 const loadingEl = document.getElementById("loading");
 const loadingError = document.getElementById("loading-error");
 
-
-const errorEl = document.createElement("div");
-errorEl.hidden = true;
-errorEl.style.color = "red";
-errorEl.style.textAlign = "center";
-document.querySelector(".weather__current").prepend(errorEl);
-
 function toFa(number) {
   return Math.round(number).toLocaleString("fa-IR");
 }
 
-function showError(message) {
-  errorEl.textContent = message;
-  errorEl.hidden = false;
-}
-
-function hideError() {
-  errorEl.hidden = true;
-}
-
 function showLoading() {
-    hideError();
     loadingEl.hidden = false;
     loadingError.hidden = true;
     loadingError.textContent = "";
     document.querySelector(".weather__current").style.visibility = "hidden";
     document.querySelector(".weather__forecast").style.visibility = "hidden";
     dateEl.style.visibility = "hidden";
+    loadingEl.querySelector("img").hidden = false;
 }
 
 function showWeather(data) {
