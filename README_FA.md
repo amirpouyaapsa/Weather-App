@@ -1,4 +1,7 @@
-# برنامه آب و هوا | پروژه کاریار · [English README](README.md)
+# برنامه آب و هوا | [English README](README.md)
+
+یک اپلیکیشن ساده آب‌وهوا که با استفاده از HTML، CSS و JavaScript ساخته شده است. این پروژه بخشی از مسیر یادگیری JavaScript من است که در آن مفاهیم توسعه وب را تمرین می‌کنم و آموخته‌هایم را به‌صورت هفتگی مستند می‌کنم.
+
 
 ## پیش‌نمایش زنده
 
@@ -6,9 +9,6 @@
 
 برای مشاهده نسخه آنلاین پروژه، روی لینک بالا کلیک کنید.
 
-# پروژه آب‌وهوا (Weather App)
-
-یک اپلیکیشن ساده آب‌وهوا که با استفاده از HTML، CSS و JavaScript ساخته شده است. این پروژه بخشی از مسیر یادگیری JavaScript من است که در آن مفاهیم توسعه وب را تمرین می‌کنم و آموخته‌هایم را به‌صورت هفتگی مستند می‌کنم.
 
 ## معرفی پروژه
 <div dir="rtl" style="text-align: right; list-style-position: inside; padding-right: 0;">
@@ -38,16 +38,27 @@ weather-app/
 │   └── app.js
 ├── pic/
 │   ├── 01_location.svg
-│   ├── 02_location_blue.svg
-│   ├── 03_Sun_cloud_angled_rain_optimized.svg
+│   ├── 02_XVector.svg
+│   ├── 03_location_blue.svg
 │   ├── 04_calender.svg
-│   ├── 05_Cloud_3_zap_optimized.svg
-│   ├── 06_Cloud_angled_rain_optimized.svg
-│   ├── 07_Cloud_little_rain_optimized.svg
-│   ├── 08_Cloud_mid_rain_optimized.svg
-│   ├── 09_Sun_cloud_hailstone_optimized.svg
-│   ├── 10_Sun_cloud_mid_rain_optimized.svg
-│   └── 11_header_learning.jpeg
+│   ├── 05_waves.svg
+│   ├── 06_spinner_animated.svg
+│   ├── 07_header_learning.jpeg
+│   ├── big_rain_drops.svg
+│   ├── cloud.svg
+│   ├── fog.svg
+│   ├── moon_cloud_angled_rain.svg
+│   ├── moon_cloud_little_rain.svg
+│   ├── moon_cloud_zap.svg
+│   ├── moon_cloud.svg
+│   ├── moon_stars.svg
+│   ├── moon.svg
+│   ├── snow.svg
+│   ├── sun_cloud_angled_rain.svg
+│   ├── sun_cloud_little_rain.svg
+│   ├── sun_cloud.svg
+│   ├── sun.svg
+│   └── zaps.svg
 ├── index.html
 ├── learning.html
 ├── LICENSE
@@ -56,7 +67,8 @@ weather-app/
 ├── week00.html
 ├── week01.html
 ├── week02.html
-└── week03.html
+├── week03.html
+└── week04.html
 ```
 
 ## فناوری‌های استفاده‌شده
@@ -160,6 +172,24 @@ weather-app/
 **کاربرد عملی:**
 
 دریافت اطلاعات آب‌وهوا برای چند شهر از API سایت Open-Meteo، ساخت پویای کارت‌های آب‌وهوا و مدیریت وضعیت‌های بارگذاری و خطا.
+
+### هفته چهارم — تکمیل و انتشار اپلیکیشن آب‌وهوا با تم روز و شب، تاریخ شمسی و نسخه موبایل
+
+**موضوعات: کار با Date، `Intl.DateTimeFormat`، شرط‌ها، Media Query و `localStorage`**
+
+- پیاده‌سازی تم روز و شب بر اساس ساعت فعلی.
+- استفاده از شرط برای انتخاب تم مناسب: از ساعت ۶ صبح تا قبل از ۱۸ تم روز و در سایر ساعات تم شب نمایش داده شود.
+- نمایش تاریخ شمسی با استفاده از `Intl.DateTimeFormat` و تقویم `persian`.
+- به‌روزرسانی زمان نمایش‌داده‌شده هنگام باز بودن صفحه.
+- پیاده‌سازی چیدمان واکنش‌گرا برای صفحات دسکتاپ و موبایل با استفاده از Media Query.
+- سازگار کردن کارت‌های آب‌وهوا، انتخاب شهر و وضعیت بارگذاری با نمایشگرهای موبایل.
+- ذخیره شهر انتخاب‌شده در `localStorage` و بازیابی آن پس از بارگذاری مجدد صفحه.
+- آزمایش تم‌ها با ساعت‌های نمونه پیش از اتصال به ساعت واقعی.
+- انتشار نسخه نهایی اپلیکیشن با استفاده از GitHub Pages.
+
+**کاربرد عملی:**
+
+تکمیل اپلیکیشن آب‌وهوا با قابلیت تغییر خودکار تم روز و شب، نمایش تاریخ شمسی، ذخیره شهر انتخاب‌شده و طراحی واکنش‌گرا برای موبایل. انتشار نسخه نهایی در GitHub Pages و آزمایش فرایند انتخاب شهر تا نمایش پیش‌بینی آب‌وهوا در هر دو اندازه دسکتاپ و موبایل.
 
 ## اهداف پروژه
 
