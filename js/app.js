@@ -106,10 +106,10 @@ const minTempEl = document.getElementById("min_temp");
 const mainIcon = document.querySelector(".weather__icon img");
 const dateEl = document.querySelector(".weather__date");
 const forecastItems = document.querySelectorAll(".weather__forecast-item");
-const forecastBox = document.querySelector(".weather__forecast-list");
 const loadingEl = document.getElementById("loading");
 const loadingError = document.getElementById("loading-error");
 const clearSearch = document.querySelector("#clear-search");
+const weatherEl = document.querySelector(".weather");
 
 //================================================================================== دریافت اطلاعات و پردازش آن
 async function getWeather(cityName) {
@@ -262,6 +262,20 @@ clearSearch.addEventListener("click", () => {
     cityInput.focus();
 });
 
+//============================================================================== تغییر تم
+function setTheme() {
+    const hour = new Date().getHours();
+
+    if (hour >= 18 || hour < 6) {
+        weatherEl.classList.add("night");
+    } else {
+        weatherEl.classList.remove("night");
+    }
+}
+
+setTheme();
+setInterval(setTheme, 60000);
+
 // ================================================================================ فراخوانی
 const savedCity = localStorage.getItem("city");
 const selectedCity = savedCity || "تهران";
@@ -271,43 +285,8 @@ getWeather(selectedCity);
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// const forecast = {
-//     day: daily.time[i],
-//     icon: weather.icon,
-//     text: weather.text,
-//     min: daily.temperature_2m_min[i],
-//     max: daily.temperature_2m_max[i]
-// };
-
-
 // const now = new Date();
 // const hour = now.getHours();
-
-// function setTheme(hour) {
-//     if (hour >= 6 && hour < 18) {
-//         document.body.classList.remove("night");
-//         document.body.classList.add("day");
-//     } else {
-//         document.body.classList.remove("day");
-//         document.body.classList.add("night");
-//     }
-// }
 
 // setInterval(() => {
 //     const hour = new Date().getHours();
@@ -339,17 +318,6 @@ getWeather(selectedCity);
 
 
 
-// const cityList = document.querySelector("#cityList");
-// // const forecastBox = document.querySelector("#forecast");
 
-// for (const city of cities) {
-//     const button = document.createElement("button");
-//     button.textContent = city.name;
-//     cityList.append(button);
-//     button.addEventListener("click", function() {
-//         showForecast(city.forecast);
-//         cityList.classList.remove("open");
-//     });
-// }
 
 
