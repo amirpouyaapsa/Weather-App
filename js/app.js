@@ -2,14 +2,37 @@ console.log("به اپلیکیشن آب و هوا خوش آمدید!")
 console.log("فایل جاوااسکریپت با موفقیت به HTML وصل شد.")
 
 const cities = {
-    "تهران": { lat: 35.69, lon: 51.39 },
-    "مشهد": { lat: 36.30, lon: 59.60 },
+    "اراک": { lat: 34.09, lon: 49.69 },
+    "اردبیل": { lat: 38.25, lon: 48.29 },
+    "ارومیه": { lat: 37.55, lon: 45.08 },
     "اصفهان": { lat: 32.65, lon: 51.67 },
-    "شیراز": { lat: 29.59, lon: 52.58 },
-    "تبریز": { lat: 38.08, lon: 46.29 },
     "اهواز": { lat: 31.32, lon: 48.67 },
+    "ایلام": { lat: 33.64, lon: 46.42 },
+    "بجنورد": { lat: 37.47, lon: 57.33 },
+    "بندرعباس": { lat: 27.19, lon: 56.28 },
+    "بوشهر": { lat: 28.97, lon: 50.84 },
+    "بیرجند": { lat: 32.87, lon: 59.22 },
+    "تبریز": { lat: 38.08, lon: 46.29 },
+    "تهران": { lat: 35.69, lon: 51.39 },
+    "خرم‌آباد": { lat: 33.49, lon: 48.36 },
     "رشت": { lat: 37.28, lon: 49.58 },
-    "یزد": { lat: 31.90, lon: 54.37 }
+    "زاهدان": { lat: 29.50, lon: 60.86 },
+    "زنجان": { lat: 36.68, lon: 48.50 },
+    "ساری": { lat: 36.56, lon: 53.06 },
+    "سمنان": { lat: 35.58, lon: 53.39 },
+    "سنندج": { lat: 35.31, lon: 47.00 },
+    "شهرکرد": { lat: 32.33, lon: 50.86 },
+    "شیراز": { lat: 29.59, lon: 52.58 },
+    "قزوین": { lat: 36.27, lon: 50.00 },
+    "قم": { lat: 34.64, lon: 50.88 },
+    "کرج": { lat: 35.83, lon: 50.99 },
+    "کرمان": { lat: 30.28, lon: 57.08 },
+    "کرمانشاه": { lat: 34.31, lon: 47.07 },
+    "گرگان": { lat: 36.84, lon: 54.44 },
+    "مشهد": { lat: 36.30, lon: 59.60 },
+    "همدان": { lat: 34.80, lon: 48.51 },
+    "یاسوج": { lat: 30.67, lon: 51.59 },
+    "یزد": { lat: 31.90, lon: 54.37 },
 };
 
 function getWeatherInfo(code, isNight = false) {
@@ -95,7 +118,7 @@ function showLoading() {
 //================================================================================= متغیرهای اصلی
 const cityInput = document.getElementById("city");
 const suggestionsList = document.getElementById("suggestions");
-const suggestionItems = suggestionsList.querySelectorAll(".weather__suggestion");
+const suggestionTemplate = document.getElementById("suggestion-template");
 const temperatureEl = document.getElementById("temperature");
 const conditionEl = document.getElementById("condition");
 const maxTempEl = document.getElementById("max_temp");
@@ -110,11 +133,13 @@ const weatherEl = document.querySelector(".weather");
 
 //================================================================================== دریافت اطلاعات و پردازش آن
 let currentCity = "";
+let requestId = 0;
 
 async function getWeather(cityName, silent = false) {
     const city = cities[cityName];
     if (!city) return;
     currentCity = cityName;
+    const thisRequestId = ++requestId;
 
     const url =
         "https://api.open-meteo.com/v1/forecast" +
@@ -133,12 +158,12 @@ async function getWeather(cityName, silent = false) {
             throw new Error("HTTP " + response.status);
         }
         const data = await response.json();
-        if (cityName !== currentCity) return;
+        if (thisRequestId !== requestId || cityName !== currentCity) return;
         showWeather(data);
 
     } catch (error) {
         console.error(error);
-        if (silent || cityName !== currentCity) return;
+        if (thisRequestId !== requestId || cityName !== currentCity || silent) return;
         loadingEl.hidden = false;
         loadingEl.querySelector("img").hidden = true;
         loadingError.textContent = "دریافت اطلاعات ممکن نشد. اینترنت را بررسی کنید و دوباره تلاش کنید.";
@@ -214,28 +239,35 @@ function showForecast(forecastList) {
 //=================================================================================== پیشنهاد نوار جستجو
 function showSuggestions(text) {
     const matches = Object.keys(cities).filter(function (name) {
-      return text !== "" && name.startsWith(text);
+        return text !== "" && name.startsWith(text);
     });
 
+    suggestionsList.replaceChildren();
+
     if (matches.length === 0) {
-      suggestionsList.hidden = true;
-      return;
+        suggestionsList.hidden = true;
+        return;
     }
 
-    suggestionItems.forEach(function (li, i) {
-      const name = matches[i];
-      if (!name) {
-        li.hidden = true;
-        return;
-      }
-      li.hidden = false;
-      li.dataset.city = name;
-      li.querySelector(".weather__suggestion-match").textContent = text;
-      li.querySelector(".weather__suggestion-rest").textContent = name.slice(text.length);
+    matches.forEach(function (name) {
+        const item = suggestionTemplate.content.firstElementChild.cloneNode(true);
+
+        item.dataset.city = name;
+        item.querySelector(".weather__suggestion-match").textContent = text;
+        item.querySelector(".weather__suggestion-rest").textContent =
+            name.slice(text.length);
+
+        item.addEventListener("click", function () {
+            selectCity(item.dataset.city);
+        });
+
+        suggestionsList.appendChild(item);
     });
 
     suggestionsList.hidden = false;
 }
+
+
 function selectCity(name) {
     cityInput.value = name;
     suggestionsList.hidden = true;
@@ -254,12 +286,6 @@ cityInput.addEventListener("keydown", function (event) {
         selectCity(name);
       }
     }
-});
-
-suggestionItems.forEach(function (li) {
-    li.addEventListener("click", function () {
-      selectCity(li.dataset.city);
-    });
 });
 
 clearSearch.addEventListener("click", () => {
