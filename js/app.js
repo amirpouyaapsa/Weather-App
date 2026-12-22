@@ -12,15 +12,15 @@ const cities = {
     "یزد": { lat: 31.90, lon: 54.37 }
 };
 
-function getWeatherInfo(code) {
+function getWeatherInfo(code, isNight = false) {
     if (code === 0) {
-        return { text: "آسمان صاف", icon: "pic/sun.svg" };
+        return { text: "آسمان صاف", icon: isNight ? "pic/moon.svg" : "pic/sun.svg" };
 
     } else if (code === 1) {
-        return { text: "عمدتاً صاف", icon: "pic/sun.svg" };
+        return { text: "عمدتاً صاف", icon: isNight ? "pic/moon_stars.svg" : "pic/sun.svg" };
 
     } else if (code === 2) {
-        return { text: "نیمه ابری", icon: "pic/sun_cloud.svg" };
+        return { text: "نیمه ابری", icon: isNight ? "pic/moon_cloud.svg" : "pic/sun_cloud.svg" };
 
     } else if (code === 3) {
         return { text: "ابری", icon: "pic/cloud.svg" };
@@ -29,19 +29,19 @@ function getWeatherInfo(code) {
         return { text: "مه", icon: "pic/fog.svg" };
 
     } else if ([51, 53, 55].includes(code)) {
-        return { text: "نم‌نم باران", icon: "pic/cloud_little_rain.svg" };
+        return { text: "نم‌نم باران", icon: isNight ? "pic/moon_cloud_little_rain.svg" : "pic/sun_cloud_little_rain.svg" };
 
     } else if ([56, 57].includes(code)) {
-        return { text: "نم‌نم باران یخ‌زننده", icon: "pic/cloud_little_rain.svg" };
+        return { text: "نم‌نم باران یخ‌زننده", icon: isNight ? "pic/moon_cloud_little_rain.svg" : "pic/sun_cloud_little_rain.svg" };
 
     } else if ([61, 63].includes(code)) {
-        return { text: "باران", icon: "pic/big_rain_drops.svg" };
+        return { text: "باران", icon: isNight ? "pic/moon_cloud_angled_rain.svg" : "pic/sun_cloud_angled_rain.svg" };
 
     } else if (code === 65) {
-        return { text: "باران شدید", icon: "pic/big_rain_drops.svg" };
+        return { text: "باران شدید", icon: isNight ? "pic/moon_cloud_angled_rain.svg" : "pic/sun_cloud_angled_rain.svg" };
 
     } else if ([66, 67].includes(code)) {
-        return { text: "باران یخ‌زننده", icon: "pic/big_rain_drops.svg" };
+        return { text: "باران یخ‌زننده", icon: isNight ? "pic/moon_cloud_angled_rain.svg" : "pic/sun_cloud_angled_rain.svg" };
 
     } else if ([71, 73].includes(code)) {
         return { text: "برف", icon: "pic/snow.svg" };
@@ -65,13 +65,10 @@ function getWeatherInfo(code) {
         return { text: "رگبار برف شدید", icon: "pic/snow.svg" };
 
     } else if (code === 95) {
-        return { text: "رعد و برق", icon: "pic/zaps.svg" };
+        return { text: "رعد و برق", icon: isNight ? "pic/moon_cloud_zap.svg" : "pic/zaps.svg" };
 
     } else if ([96, 99].includes(code)) {
-        return { text: "رعد و برق همراه تگرگ", icon: "pic/zaps.svg" };
-
-    } else if (code === 97) {
-        return { text: "رعد و برق شدید همراه تگرگ", icon: "pic/zaps.svg" };
+        return { text: "رعد و برق همراه تگرگ", icon: isNight ? "pic/moon_cloud_zap.svg" : "pic/zaps.svg" };
 
     } else {
         return { text: "وضعیت نامشخص", icon: "pic/cloud.svg" };
@@ -112,19 +109,22 @@ const clearSearch = document.querySelector("#clear-search");
 const weatherEl = document.querySelector(".weather");
 
 //================================================================================== دریافت اطلاعات و پردازش آن
-async function getWeather(cityName) {
+let currentCity = "";
+
+async function getWeather(cityName, silent = false) {
     const city = cities[cityName];
     if (!city) return;
+    currentCity = cityName;
 
     const url =
         "https://api.open-meteo.com/v1/forecast" +
         "?latitude=" + city.lat +
         "&longitude=" + city.lon +
-        "&current=temperature_2m,weather_code" +
+        "&current=temperature_2m,weather_code,is_day" +
         "&daily=weather_code,temperature_2m_max,temperature_2m_min" +
         "&timezone=auto&forecast_days=7";
 
-    showLoading();
+    if (!silent) showLoading();
 
     try {
         const response = await fetch(url);
@@ -133,10 +133,12 @@ async function getWeather(cityName) {
             throw new Error("HTTP " + response.status);
         }
         const data = await response.json();
+        if (cityName !== currentCity) return;
         showWeather(data);
 
     } catch (error) {
         console.error(error);
+        if (silent || cityName !== currentCity) return;
         loadingEl.hidden = false;
         loadingEl.querySelector("img").hidden = true;
         loadingError.textContent = "دریافت اطلاعات ممکن نشد. اینترنت را بررسی کنید و دوباره تلاش کنید.";
@@ -147,13 +149,24 @@ async function getWeather(cityName) {
 
 //========================================================================================== نمایش دمای روز
 function showWeather(data) {
+    const isNight = data.current.is_day === 0;
+    weatherEl.classList.toggle("night", isNight);
+
+    dateEl.textContent = new Date(data.daily.time[0]).toLocaleDateString("fa-IR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        timeZone: "UTC"
+    });
+
     loadingEl.hidden = true;
     document.querySelector(".weather__current").style.visibility = "visible";
     document.querySelector(".weather__forecast").style.visibility = "visible";
     dateEl.style.visibility = "visible";
 
-    const info = getWeatherInfo(data.current.weather_code);
 
+    const info = getWeatherInfo(data.current.weather_code, isNight);
+    
     temperatureEl.textContent = toFa(data.current.temperature_2m) + "°";
     conditionEl.textContent = info.text;
     mainIcon.src = info.icon;
@@ -185,7 +198,7 @@ function showForecast(forecastList) {
     forecastList.forEach(function (forecast, i) {
         const item = forecastItems[i];
 
-        item.querySelector(".weather__forecast-day").textContent = forecast.day.toLocaleDateString("fa-IR", {weekday: "long"});
+        item.querySelector(".weather__forecast-day").textContent = forecast.day.toLocaleDateString("fa-IR", {weekday: "long", timeZone: "UTC"});
 
         const icon = item.querySelector(".weather__forecast-icon");
         icon.src = forecast.icon;
@@ -249,12 +262,6 @@ suggestionItems.forEach(function (li) {
     });
 });
 
-dateEl.textContent = new Date().toLocaleDateString("fa-IR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long"
-});
-
 clearSearch.addEventListener("click", () => {
     cityInput.value = "";
     suggestionsList.hidden = true;
@@ -262,62 +269,13 @@ clearSearch.addEventListener("click", () => {
     cityInput.focus();
 });
 
-//============================================================================== تغییر تم
-function setTheme() {
-    const hour = new Date().getHours();
+//============================================================================== 
 
-    if (hour >= 18 || hour < 6) {
-        weatherEl.classList.add("night");
-    } else {
-        weatherEl.classList.remove("night");
-    }
-}
-
-setTheme();
-setInterval(setTheme, 60000);
-
+setInterval(() => getWeather(currentCity, true), 60000);
 // ================================================================================ فراخوانی
 const savedCity = localStorage.getItem("city");
 const selectedCity = savedCity || "تهران";
 
 cityInput.value = selectedCity;
 getWeather(selectedCity);
-
-
-
-// const now = new Date();
-// const hour = now.getHours();
-
-// setInterval(() => {
-//     const hour = new Date().getHours();
-//     setTheme(hour);
-// }, 60000);
-
-// const today = new Date();
-
-// const persianDate = new Intl.DateTimeFormat("fa-IR", {
-//     calendar: "persian"
-// }).format(today);
-
-// console.log(persianDate);
-
-// function updateDate() {
-//     dateElement.textContent = new Intl.DateTimeFormat("fa-IR", {
-//         calendar: "persian"
-//     }).format(new Date());
-// }
-
-// updateDate();
-
-// setInterval(updateDate, 60000);
-
-// new Intl.DateTimeFormat("fa-IR", {
-//     calendar: "persian",
-//     dateStyle: "full"
-// }).format(new Date());
-
-
-
-
-
 
