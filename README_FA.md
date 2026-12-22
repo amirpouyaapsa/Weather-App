@@ -5,7 +5,7 @@
 
 ## پیش‌نمایش زنده
 
-**[مشاهده پیش‌نمایش وب‌سایت](https://amirpouyaapsa.github.io/weather-app/)**
+**[مشاهده پیش‌نمایش وب‌سایت](https://amirpouyaapsa.github.io/Weather-App/)**
 
 برای مشاهده نسخه آنلاین پروژه، روی لینک بالا کلیک کنید.
 

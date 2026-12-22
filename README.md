@@ -4,7 +4,7 @@ A simple weather application built with HTML, CSS, and JavaScript. This project 
 
 ## Live Demo
 
-**[View the Demo Website](https://amirpouyaapsa.github.io/weather-app/)**
+**[View the Demo Website](https://amirpouyaapsa.github.io/Weather-App/)**
 
 Click the link above to explore the live version of the project.
 
