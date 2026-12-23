@@ -107,6 +107,8 @@ function toFa(number) {
 
 function showLoading() {
     loadingEl.hidden = false;
+    const hour = new Date().getHours();
+    weatherEl.classList.toggle("night", hour < 6 || hour >= 18);
     loadingError.hidden = true;
     loadingError.textContent = "";
     document.querySelector(".weather__current").style.visibility = "hidden";
@@ -174,7 +176,9 @@ async function getWeather(cityName, silent = false) {
 
 //========================================================================================== نمایش دمای روز
 function showWeather(data) {
-    const isNight = data.current.is_day === 0;
+    const localHour = new Date().getHours();
+    const isNight = localHour < 6 || localHour >= 18;
+
     weatherEl.classList.toggle("night", isNight);
 
     dateEl.textContent = new Date(data.daily.time[0]).toLocaleDateString("fa-IR", {
@@ -296,7 +300,6 @@ clearSearch.addEventListener("click", () => {
 });
 
 //============================================================================== 
-
 setInterval(() => getWeather(currentCity, true), 60000);
 // ================================================================================ فراخوانی
 const savedCity = localStorage.getItem("city");
