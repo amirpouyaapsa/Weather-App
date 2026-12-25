@@ -128,10 +128,16 @@ body {
 }
 
 .weather__location .weather__clear {
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
     cursor: pointer;
-    flex-shrink: 0;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -154,6 +160,13 @@ body {
 
 .weather__location input::placeholder {
     color: rgba(255, 255, 255, 0.7);
+}
+
+.weather__location .weather__clear img {
+    display: block;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
 }
 
 .weather__search {
@@ -269,7 +282,7 @@ body {
     align-items: center;
     gap: 5px;
 }
-
+/* =================================================================================== */
 .weather__forecast {
     position: absolute;
     z-index: 1;
@@ -308,12 +321,26 @@ body {
 
 .weather__forecast-item {
     display: grid;
-    grid-template-columns: 1fr 1fr 100px 100px;
+    direction: rtl;
+    grid-template-columns: 1fr 1fr 130px 130px;
     align-items: center;
     padding: 18px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     font-size: 15px;
 }
+
+.weather__forecast-day {
+    grid-column: 1;
+}
+
+.weather__forecast-max {
+    grid-column: 3;
+}
+
+.weather__forecast-min {
+    grid-column: 4;
+}
+
 
 .weather__forecast-item:last-child {
     border-bottom: none;
@@ -324,12 +351,33 @@ body {
     height: 32px;
     justify-self: center;
     object-fit: contain;
+    grid-column: 2;
 }
 
 .weather__forecast-min {
     opacity: 0.8;
 }
 
+.weather__forecast-max,
+.weather__forecast-min {
+    display: grid;
+    grid-template-columns: 3.7em 2.3em;
+    align-items: center;
+    direction: ltr;
+    column-gap: 6px;
+}
+
+.weather__forecast-label {
+    text-align: right;
+}
+
+.weather__forecast-value {
+    text-align: left;
+    white-space: nowrap;
+}
+/* ================================================================================== */
+
+/* ================================================================================ */
 .weather__footer {
     position: relative;
     z-index: 2;
@@ -344,8 +392,9 @@ body {
     color: var(--color-text-primary);
     transition: color 0.6s;
 }
+
 .weather__footer a:hover {
-    color:greenyellow;
+    color: greenyellow;
 }
 
 .loading {
@@ -374,6 +423,15 @@ body {
 
     .weather {
         padding: 40px 30px 0;
+        display: grid;
+        direction: ltr;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
+        grid-template-areas:
+            "header header"
+            "forecast current"
+            "footer footer";
+        align-items: center;
+        row-gap: 24px;
     }
 
     .weather__location {
@@ -407,6 +465,7 @@ body {
 
     .weather__temperature-range {
         gap: 20px;
+        direction: rtl;
     }
 
     .weather__forecast {
@@ -420,23 +479,37 @@ body {
         font-size: 14px;
     }
 
-    .weather__footer {
-        padding-right: 40px;
+    .weather__header {
+        grid-area: header;
     }
-        .weather__current,
+
     .weather__forecast {
-        position: absolute;
-        top: calc(50% + 20px);
-        transform: translateY(-50%);
+        grid-area: forecast;
+        position: static;
+        width: 100%;
+        left: auto;
+        top: auto;
+        transform: none;
+    }
+
+    .weather__forecast-title{
+        direction: rtl;
     }
 
     .weather__current {
-        right: 30px;
+        grid-area: current;
+        position: static;
+        width: 100%;
         margin: 0;
+        transform: none;
+        flex: none;
     }
 
     .weather__footer {
+        grid-area: footer;
         margin-top: auto; 
+        direction: rtl;
+        padding-right: 40px;
     }
 }
 
@@ -458,19 +531,13 @@ body {
 
     .weather__date {
         order: 2;
+        font-size: 18px;
+        margin-top: 5px;
     }
 
     .weather__location {
         width: 100%;
         min-width: 0;
-    }
-
-    .weather__search {
-        width: 100%;
-    }
-
-    .weather__date {
-        font-size: 18px;
     }
 
     .weather__current {
@@ -501,17 +568,30 @@ body {
     }
 
     .weather__forecast-title {
-        font-size: 14px;
+        font-size: 16px;
+        margin-bottom: 14px;
     }
 
     .weather__forecast-item {
-        font-size: 10px;
-        grid-template-columns: 1fr 1fr 50px 50px;
+        font-size: 12px;
+        grid-template-columns: minmax(0, 1fr) 32px 64px 64px;
+        padding: 20px 0;
+        position: relative;
+    }
+
+    .weather__forecast-max,
+    .weather__forecast-min {
+        grid-template-columns: 3.2em 1.7em;
+        column-gap: 2px;
     }
 
     .weather__forecast-icon {
-        justify-self:center;
-        /* margin-right: 10px; */
+        justify-self: center;
+        grid-column: 1 / 3;
+        position: absolute;
+        left: 40%;
+        top: 50%;
+        transform: translate(-50%, -50%);
     }
 
     .weather__footer {

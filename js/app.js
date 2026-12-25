@@ -122,7 +122,6 @@ function getWeatherInfo(code, isNight = false) {
     }
 }
 
-
 //================================================================================ توابع کمکی
 function toFa(number) {
     const rounded = Math.round(number);
@@ -130,10 +129,10 @@ function toFa(number) {
     return result.toLocaleString("fa-IR");
 }
 
+
 function showLoading() {
     loadingEl.hidden = false;
-    const hour = new Date().getHours();
-    weatherEl.classList.toggle("night", hour < 6 || hour >= 18);
+    
     loadingError.hidden = true;
     loadingError.textContent = "";
     document.querySelector(".weather__current").style.visibility = "hidden";
@@ -157,7 +156,6 @@ const loadingEl = document.getElementById("loading");
 const loadingError = document.getElementById("loading-error");
 const clearSearch = document.querySelector("#clear-search");
 const weatherEl = document.querySelector(".weather");
-
 //================================================================================== دریافت اطلاعات و پردازش آن
 let currentCity = "";
 let requestId = 0;
@@ -201,9 +199,8 @@ async function getWeather(cityName, silent = false) {
 
 //========================================================================================== نمایش دمای روز
 function showWeather(data) {
-    const localHour = new Date().getHours();
-    const isNight = localHour < 6 || localHour >= 18;
-
+    const isNight = data.current.is_day === 0;
+    localStorage.setItem("isNight", isNight);
     weatherEl.classList.toggle("night", isNight);
 
     dateEl.textContent = new Date(data.daily.time[0]).toLocaleDateString("fa-IR", {
@@ -217,7 +214,6 @@ function showWeather(data) {
     document.querySelector(".weather__current").style.visibility = "visible";
     document.querySelector(".weather__forecast").style.visibility = "visible";
     dateEl.style.visibility = "visible";
-
 
     const info = getWeatherInfo(data.current.weather_code, isNight);
     
@@ -243,7 +239,6 @@ function showWeather(data) {
             max: max
         });
     }
-
     showForecast(forecastList);
 }
 
@@ -258,8 +253,8 @@ function showForecast(forecastList) {
         icon.src = forecast.icon;
         icon.alt = "وضعیت هوا";
 
-        item.querySelector(".weather__forecast-max bdi").textContent = toFa(forecast.max) + "°";
-        item.querySelector(".weather__forecast-min bdi").textContent = toFa(forecast.min) + "°";
+        item.querySelector(".weather__forecast-max .weather__forecast-value").textContent = toFa(forecast.max) + "°";
+        item.querySelector(".weather__forecast-min .weather__forecast-value").textContent = toFa(forecast.min) + "°";
 
         item.style.opacity = "1";
     });
@@ -283,8 +278,7 @@ function showSuggestions(text) {
 
         item.dataset.city = name;
         item.querySelector(".weather__suggestion-match").textContent = text;
-        item.querySelector(".weather__suggestion-rest").textContent =
-            name.slice(text.length);
+        item.querySelector(".weather__suggestion-rest").textContent = name.slice(text.length);
 
         item.addEventListener("click", function () {
             selectCity(item.dataset.city);
@@ -292,10 +286,8 @@ function showSuggestions(text) {
 
         suggestionsList.appendChild(item);
     });
-
     suggestionsList.hidden = false;
 }
-
 
 function selectCity(name) {
     cityInput.value = name;
@@ -321,15 +313,20 @@ clearSearch.addEventListener("click", () => {
     cityInput.value = "";
     suggestionsList.hidden = true;
     localStorage.removeItem("city");
-    cityInput.focus();
+    // cityInput.focus();
 });
 
 //============================================================================== 
 setInterval(() => getWeather(currentCity, true), 60000);
 // ================================================================================ فراخوانی
+const savedNight = localStorage.getItem("isNight");
+if (savedNight !== null) {
+    weatherEl.classList.toggle("night", savedNight === "true");
+}
+
+
 const savedCity = localStorage.getItem("city");
 const selectedCity = savedCity || "تهران";
 
 cityInput.value = selectedCity;
 getWeather(selectedCity);
-
