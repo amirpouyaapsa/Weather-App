@@ -16,39 +16,25 @@
                 <div class="weather__location">
                     <img src="pic/01_location.svg" alt="موقعیت مکانی">
                     <input type="text" id="city" placeholder="شهر" aria-label="نام شهر" autocomplete="off">
-                    <img class="weather__clear" src="pic/02_XVector.svg" alt="پاک کردن جستجو" id="clear-search">
+                    <button type="button" class="weather__clear" id="clear-search" aria-label="پاک کردن جستجو">
+                        <img src="pic/02_XVector.svg" alt="">
+                    </button>
                 </div>
-                <ul class="weather__suggestions" id="suggestions" hidden>
+                <ul class="weather__suggestions" id="suggestions" hidden></ul>
+                <template id="suggestion-template">
                     <li class="weather__suggestion">
-                        <img class="weather__suggestion-icon" src="pic/03_location_blue.svg" alt="">
+                        <img class="weather__suggestion-icon"
+                            src="pic/03_location_blue.svg" alt="">
                         <span class="weather__suggestion-text">
                             <mark class="weather__suggestion-match"></mark><span class="weather__suggestion-rest"></span>
                         </span>
                     </li>
-                    <li class="weather__suggestion">
-                        <img class="weather__suggestion-icon" src="pic/03_location_blue.svg" alt="">
-                        <span class="weather__suggestion-text">
-                            <mark class="weather__suggestion-match"></mark><span class="weather__suggestion-rest"></span>
-                        </span>
-                    </li>
-                    <li class="weather__suggestion">
-                        <img class="weather__suggestion-icon" src="pic/03_location_blue.svg" alt="">
-                        <span class="weather__suggestion-text">
-                            <mark class="weather__suggestion-match"></mark><span class="weather__suggestion-rest"></span>
-                        </span>
-                    </li>
-                    <li class="weather__suggestion">
-                        <img class="weather__suggestion-icon" src="pic/03_location_blue.svg" alt="">
-                        <span class="weather__suggestion-text">
-                            <mark class="weather__suggestion-match"></mark><span class="weather__suggestion-rest"></span>
-                        </span>
-                    </li>
-                </ul>
+                </template>
             </div>
         </header>
         <main class="weather__current">
             <div class="weather__icon">
-                <img src="pic/snow.svg" alt="آفتاب همراه با ابر و باران">
+                <img src="pic/fog.svg" alt="مه">
             </div>
             <div class="weather__temperature" id="temperature"></div>
             <div class="weather__condition" id="condition"></div>
@@ -65,57 +51,89 @@
         </main>
         <section class="weather__forecast">
             <h2 class="weather__forecast-title">
-                <img class="weather__forecast-title-icon" src="pic/04_calender.svg" alt="تقویم">
-                پیش‌بینی روزهای آینده
-            </h2>
+                <img class="weather__forecast-title-icon" src="pic/04_calender.svg" alt="تقویم">پیش‌بینی روزهای آینده</h2>
             <ul class="weather__forecast-list">
                 <li class="weather__forecast-item">
-                    <span class="weather__forecast-day">چهارشنبه</span>
-                    <img class="weather__forecast-icon" src="" alt="استیکر آب و هوا">
-                    <span class="weather__forecast-max">حداکثر <bdi>۱۸°</bdi></span>
-                    <span class="weather__forecast-min">حداقل <bdi>۱۱°</bdi></span>
+                    <span class="weather__forecast-day"></span>
+                    <img class="weather__forecast-icon" alt="آیکون آب و هوا">
+                    <span class="weather__forecast-max">
+                        <span class="weather__forecast-label">حداکثر</span>
+                        <bdi class="weather__forecast-value"> </bdi>
+                    </span>
+                    <span class="weather__forecast-min">
+                        <span class="weather__forecast-label">حداقل</span>
+                        <bdi class="weather__forecast-value"> </bdi>
+                    </span>
                 </li>
                 <li class="weather__forecast-item">
-                    <span class="weather__forecast-day">پنجشنبه</span>
-                    <img class="weather__forecast-icon" src="" alt="استیکر آب و هوا">
-                    <span class="weather__forecast-max">حداکثر <bdi>۱۵°</bdi></span>
-                    <span class="weather__forecast-min">حداقل <bdi>۱۰°</bdi></span>
+                    <span class="weather__forecast-day"></span>
+                    <img class="weather__forecast-icon" alt="آیکون آب و هوا">
+                    <span class="weather__forecast-max">
+                        <span class="weather__forecast-label">حداکثر</span>
+                        <bdi class="weather__forecast-value"></bdi>
+                    </span>
+                    <span class="weather__forecast-min">
+                        <span class="weather__forecast-label">حداقل</span>
+                        <bdi class="weather__forecast-value"></bdi>
+                    </span>
                 </li>
                 <li class="weather__forecast-item">
-                    <span class="weather__forecast-day">جمعه</span>
-                    <img class="weather__forecast-icon" src="" alt="استیکر آب و هوا">
-                    <span class="weather__forecast-max">حداکثر <bdi>۱۲°</bdi></span>
-                    <span class="weather__forecast-min">حداقل <bdi>۷°</bdi></span>
+                    <span class="weather__forecast-day"></span>
+                    <img class="weather__forecast-icon" alt="آیکون آب و هوا">
+                    <span class="weather__forecast-max">
+                        <span class="weather__forecast-label">حداکثر</span>
+                        <bdi class="weather__forecast-value"></bdi>
+                    </span>
+                    <span class="weather__forecast-min">
+                        <span class="weather__forecast-label">حداقل</span>
+                        <bdi class="weather__forecast-value"></bdi>
+                    </span>
                 </li>
                 <li class="weather__forecast-item">
-                    <span class="weather__forecast-day">شنبه</span>
-                    <img class="weather__forecast-icon" src="" alt="استیکر آب و هوا">
-                    <span class="weather__forecast-max">حداکثر <bdi>۹°</bdi></span>
-                    <span class="weather__forecast-min">حداقل <bdi>۵°</bdi></span>
+                    <span class="weather__forecast-day"></span>
+                    <img class="weather__forecast-icon" alt="آیکون آب و هوا">
+                    <span class="weather__forecast-max">
+                        <span class="weather__forecast-label">حداکثر</span>
+                        <bdi class="weather__forecast-value"></bdi>
+                    </span>
+                    <span class="weather__forecast-min">
+                        <span class="weather__forecast-label">حداقل</span>
+                        <bdi class="weather__forecast-value"></bdi>
+                    </span>
                 </li>
                 <li class="weather__forecast-item">
-                    <span class="weather__forecast-day">یک‌شنبه</span>
-                    <img class="weather__forecast-icon" src="" alt="استیکر آب و هوا">
-                    <span class="weather__forecast-max">حداکثر <bdi>۱۴°</bdi></span>
-                    <span class="weather__forecast-min">حداقل <bdi>۱۱°</bdi></span>
+                    <span class="weather__forecast-day"></span>
+                    <img class="weather__forecast-icon" alt="آیکون آب و هوا">
+                    <span class="weather__forecast-max">
+                        <span class="weather__forecast-label">حداکثر</span>
+                        <bdi class="weather__forecast-value"></bdi>
+                    </span>
+                    <span class="weather__forecast-min">
+                        <span class="weather__forecast-label">حداقل</span>
+                        <bdi class="weather__forecast-value"></bdi>
+                    </span>
                 </li>
                 <li class="weather__forecast-item">
-                    <span class="weather__forecast-day">دوشنبه</span>
-                    <img class="weather__forecast-icon" src="" alt="استیکر آب و هوا">
-                    <span class="weather__forecast-max">حداکثر <bdi>۲۴°</bdi></span>
-                    <span class="weather__forecast-min">حداقل <bdi>۱۷°</bdi></span>
+                    <span class="weather__forecast-day"></span>
+                    <img class="weather__forecast-icon" alt="آیکون آب و هوا">
+                    <span class="weather__forecast-max">
+                        <span class="weather__forecast-label">حداکثر</span>
+                        <bdi class="weather__forecast-value"></bdi>
+                    </span>
+                    <span class="weather__forecast-min">
+                        <span class="weather__forecast-label">حداقل</span>
+                        <bdi class="weather__forecast-value"></bdi>
+                    </span>
                 </li>
             </ul>
         </section>
-
         <footer class="weather__footer">
             <a href="learning.html">مسیر یادگیری</a>
         </footer>
-
         <img class="weather__waves" src="pic/05_waves.svg" alt="">
     </div>
     <div id="loading" class="loading" hidden>
-        <img src="pic/06_SpinnerGap.svg" alt="Loading">
+        <img src="pic/06_spinner_animated.svg" alt="Loading">
         <p id="loading-error" class="loading-error" hidden></p>
     </div>
 </body>

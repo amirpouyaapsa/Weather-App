@@ -1,14 +1,13 @@
-# Weather App · Karyar Project · [README_FA](README_FA.md)
+# Weather App | [README_FA](README_FA.md)
+
+A simple weather application built with HTML, CSS, and JavaScript. This project is part of my JavaScript learning journey, where I practice web development concepts and document what I learn week by week.
 
 ## Live Demo
 
-**[View the Demo Website](https://amirpouyaapsa.github.io/weather-app/)**
+**[View the Demo Website](https://amirpouyaapsa.github.io/Weather-App/)**
 
 Click the link above to explore the live version of the project.
 
-# Weather App
-
-A simple weather application built with HTML, CSS, and JavaScript. This project is part of my JavaScript learning journey, where I practice web development concepts and document what I learn week by week.
 
 ## Project Overview
 
@@ -26,40 +25,47 @@ The project currently uses static JavaScript data to display weather information
 
 ```text
 weather-app/
-│
 ├── css/
 │   ├── reset.css
 │   ├── style_index.css
 │   └── style_learning.css
-│
 ├── font/
 │   └── Vazirmatn[wght].woff2
-│
 ├── js/
 │   └── app.js
-│
 ├── pic/
 │   ├── 01_location.svg
-│   ├── 02_location_blue.svg
-│   ├── 03_Sun_cloud_angled_rain_optimized.svg
+│   ├── 02_XVector.svg
+│   ├── 03_location_blue.svg
 │   ├── 04_calender.svg
-│   ├── 05_Cloud_3_zap_optimized.svg
-│   ├── 06_Cloud_angled_rain_optimized.svg
-│   ├── 07_Cloud_little_rain_optimized.svg
-│   ├── 08_Cloud_mid_rain_optimized.svg
-│   ├── 09_Sun_cloud_hailstone_optimized.svg
-│   ├── 10_Sun_cloud_mid_rain_optimized.svg
-│   └── 11_header_learning.jpeg
-│
+│   ├── 05_waves.svg
+│   ├── 06_spinner_animated.svg
+│   ├── 07_header_learning.jpeg
+│   ├── big_rain_drops.svg
+│   ├── cloud.svg
+│   ├── fog.svg
+│   ├── moon_cloud_angled_rain.svg
+│   ├── moon_cloud_little_rain.svg
+│   ├── moon_cloud_zap.svg
+│   ├── moon_cloud.svg
+│   ├── moon_stars.svg
+│   ├── moon.svg
+│   ├── snow.svg
+│   ├── sun_cloud_angled_rain.svg
+│   ├── sun_cloud_little_rain.svg
+│   ├── sun_cloud.svg
+│   ├── sun.svg
+│   └── zaps.svg
 ├── index.html
 ├── learning.html
+├── LICENSE
+├── README_FA.md
+├── README.md
 ├── week00.html
 ├── week01.html
 ├── week02.html
 ├── week03.html
-├── LICENSE
-├── README_FA.md
-└── README.md
+└── week04.html
 ```
 
 ## Technologies Used
@@ -159,6 +165,24 @@ Building weather cards dynamically from an array of city objects and displaying 
 **Practical Application:**
 
 Fetching weather data for multiple cities from the Open-Meteo API, dynamically creating weather cards, and handling loading and error states.
+
+### Week 4 — Completing and Deploying the Weather App with Day and Night Themes, Persian Date, and Mobile Version
+
+**Topics: Date, `Intl.DateTimeFormat`, Conditional Logic, Media Queries, and `localStorage`**
+
+- Creating day and night themes based on the current time.
+- Using a time-based condition to display the appropriate theme: day theme from 6:00 AM to before 6:00 PM, and night theme otherwise.
+- Displaying the Persian date using `Intl.DateTimeFormat` and the Persian calendar (`persian`).
+- Updating the displayed time while the page remains open.
+- Implementing responsive layouts for desktop and mobile screens using media queries.
+- Adapting weather cards, city selection, and loading states to mobile screens.
+- Saving the selected city in `localStorage` and restoring it after page refresh.
+- Testing the themes with sample times before connecting them to the actual current time.
+- Deploying the final application using GitHub Pages.
+
+**Practical Application:**
+
+Completing the weather application with automatic day and night themes, a Persian date display, persistent city selection, and a responsive mobile layout. Publishing the final version on GitHub Pages and testing the complete weather selection and forecast flow on both desktop and mobile screens.
 
 ## Project Goals
 
