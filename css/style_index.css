@@ -200,6 +200,7 @@ body {
 
 .weather__suggestion:hover {
     color: #000;
+    background-color: #f0f3fa;
 }
 
 .weather__suggestion-icon {

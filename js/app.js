@@ -37,10 +37,10 @@ const cities = {
 
 function getWeatherInfo(code, isNight = false) {
     if (code === 0) {
-        return { text: "آسمان صاف", icon: isNight ? "pic/moon.svg" : "pic/sun.svg" };
+        return { text: "آسمان صاف", icon: isNight ? "pic/moon_stars.svg" : "pic/sun.svg" };
 
     } else if (code === 1) {
-        return { text: "عمدتاً صاف", icon: isNight ? "pic/moon_stars.svg" : "pic/sun.svg" };
+        return { text: "عمدتاً صاف", icon: isNight ? "pic/moon.svg" : "pic/sun.svg" };
 
     } else if (code === 2) {
         return { text: "نیمه ابری", icon: isNight ? "pic/moon_cloud.svg" : "pic/sun_cloud.svg" };
@@ -51,52 +51,77 @@ function getWeatherInfo(code, isNight = false) {
     } else if ([45, 48].includes(code)) {
         return { text: "مه", icon: "pic/fog.svg" };
 
-    } else if ([51, 53, 55].includes(code)) {
-        return { text: "نم‌نم باران", icon: isNight ? "pic/moon_cloud_little_rain.svg" : "pic/sun_cloud_little_rain.svg" };
+    } else if (code === 51) {
+        return { text: "نم‌نم باران سبک", icon: isNight ? "pic/moon_cloud_little_rain.svg" : "pic/cloud_little_rain.svg" };
 
-    } else if ([56, 57].includes(code)) {
-        return { text: "نم‌نم باران یخ‌زننده", icon: isNight ? "pic/moon_cloud_little_rain.svg" : "pic/sun_cloud_little_rain.svg" };
+    } else if (code === 53) {
+        return { text: "نم‌نم باران متوسط", icon: isNight ? "pic/moon_cloud_mid_rain.svg" : "pic/cloud_mid_rain.svg" };
 
-    } else if ([61, 63].includes(code)) {
-        return { text: "باران", icon: isNight ? "pic/moon_cloud_angled_rain.svg" : "pic/sun_cloud_angled_rain.svg" };
+    } else if (code === 55) {
+        return { text: "نم‌نم باران شدید", icon: isNight ? "pic/moon_cloud_big_rain.svg" : "pic/cloud_big_rain.svg" };
+
+    } else if (code === 56) {
+        return { text: "نم‌نم باران یخ‌زننده سبک", icon: isNight ? "pic/moon_cloud_little_rain.svg" : "pic/cloud_little_rain.svg" };
+
+    } else if (code === 57) {
+        return { text: "نم‌نم باران یخ‌زننده متراکم", icon: isNight ? "pic/moon_cloud_mid_rain.svg" : "pic/cloud_mid_rain.svg" };
+
+    } else if (code === 61) {
+        return { text: "باران سبک", icon: isNight ? "pic/moon_cloud_little_rain.svg" : "pic/cloud_little_rain.svg" };
+
+    } else if (code === 63) {
+        return { text: "باران متوسط", icon: isNight ? "pic/moon_cloud_mid_rain.svg" : "pic/cloud_mid_rain.svg" };
 
     } else if (code === 65) {
-        return { text: "باران شدید", icon: isNight ? "pic/moon_cloud_angled_rain.svg" : "pic/sun_cloud_angled_rain.svg" };
+        return { text: "باران شدید", icon: isNight ? "pic/moon_cloud_big_rain.svg" : "pic/cloud_big_rain.svg" };
 
-    } else if ([66, 67].includes(code)) {
-        return { text: "باران یخ‌زننده", icon: isNight ? "pic/moon_cloud_angled_rain.svg" : "pic/sun_cloud_angled_rain.svg" };
+    } else if (code === 66) {
+        return { text: "باران یخ‌زننده سبک", icon: isNight ? "pic/moon_cloud_little_rain.svg" : "pic/cloud_little_rain.svg" };
 
-    } else if ([71, 73].includes(code)) {
-        return { text: "برف", icon: "pic/snow.svg" };
+    } else if (code === 67) {
+        return { text: "باران یخ‌زننده شدید", icon: isNight ? "pic/moon_cloud_big_rain.svg" : "pic/cloud_big_rain.svg" };
+
+    } else if (code === 71) {
+        return { text: "برف سبک", icon: isNight ? "pic/moon_cloud_little_snow.svg" : "pic/cloud_little_snow.svg" };
+
+    } else if (code === 73) {
+        return { text: "برف متوسط", icon: isNight ? "pic/moon_cloud_mid_snow.svg" : "pic/cloud_mid_snow.svg" };
 
     } else if (code === 75) {
-        return { text: "برف سنگین", icon: "pic/snow.svg" };
+        return { text: "برف شدید", icon: isNight ? "pic/moon_cloud_snow.svg" : "pic/cloud_snow.svg" };
 
     } else if (code === 77) {
-        return { text: "دانه‌های برف", icon: "pic/snow.svg" };
+        return { text: "دانه‌های برف", icon: isNight ? "pic/moon_cloud_snow.svg" : "pic/big_snow_little_snow.svg" };
 
     } else if ([80, 81].includes(code)) {
-        return { text: "رگبار", icon: "pic/big_rain_drops.svg" };
+        return { text: "رگبار", icon: isNight ? "pic/moon_cloud_angled_rain.svg" : "pic/cloud_angled_rain.svg" };
 
     } else if (code === 82) {
-        return { text: "رگبار شدید", icon: "pic/big_rain_drops.svg" };
+        return { text: "رگبار شدید", icon: isNight ? "pic/moon_cloud_big_rain.svg" : "pic/cloud_big_rain.svg" };
 
     } else if (code === 85) {
-        return { text: "رگبار برف", icon: "pic/snow.svg" };
+        return { text: "رگبار برف", icon: isNight ? "pic/moon_cloud_little_snow.svg" : "pic/cloud_little_snow.svg" };
 
     } else if (code === 86) {
-        return { text: "رگبار برف شدید", icon: "pic/snow.svg" };
+        return { text: "رگبار برف شدید", icon: isNight ? "pic/moon_cloud_snow.svg" : "pic/cloud_snow.svg" };
 
     } else if (code === 95) {
-        return { text: "رعد و برق", icon: isNight ? "pic/moon_cloud_zap.svg" : "pic/zaps.svg" };
+        return { text: "رعد و برق", icon: isNight ? "pic/moon_cloud_zap.svg" : "pic/cloud_zap.svg" };
 
-    } else if ([96, 99].includes(code)) {
-        return { text: "رعد و برق همراه تگرگ", icon: isNight ? "pic/moon_cloud_zap.svg" : "pic/zaps.svg" };
+    } else if (code === 96) {
+        return { text: "رعد و برق همراه تگرگ سبک", icon: isNight ? "pic/moon_cloud_hailstones.svg" : "pic/cloud_hailstones.svg" };
+
+    } else if (code === 97) {
+        return { text: "رعد و برق شدید", icon: isNight ? "pic/moon_cloud_zap.svg" : "pic/cloud_3_zap.svg" };
+
+    } else if (code === 99) {
+        return { text: "رعد و برق همراه تگرگ شدید", icon: isNight ? "pic/moon_cloud_hailstones.svg" : "pic/cloud_hailstones.svg" };
 
     } else {
         return { text: "وضعیت نامشخص", icon: "pic/cloud.svg" };
     }
 }
+
 
 //================================================================================ توابع کمکی
 function toFa(number) {
