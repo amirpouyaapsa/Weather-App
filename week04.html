@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هفته سوم</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style_learning.css">
+</head>
+<body>
+    <header class="page-header">
+        <nav class="main-nav" aria-label="منوی اصلی">
+            <ul class="nav-list">
+                <li><a class="nav-link active" href="week00.html" aria-current="page">هفته صفر</a></li>
+                <li><a class="nav-link" href="week01.html">هفته اول</a></li>
+                <li><a class="nav-link" href="week02.html">هفته دوم</a></li>
+                <li><a class="nav-link" href="week03.html">هفته سوم</a></li>
+                <li><a class="nav-link" href="week04.html">هفته چهارم</a></li>
+                <li><a class="nav-link nav-back" href="index.html">بازگشت به برنامه آب و هوا</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="journal">
+        <article class="week" id="week-4">
+
+            <!-- عنوان هفته -->
+            <header class="week-head">
+                <p class="week-label">هفته چهارم</p>
+                <h2>تاریخ، شرط‌ها، طراحی واکنش‌گرا و حافظه مرورگر</h2>
+            </header>
+
+            <!-- ----- نقشه این هفته ----- -->
+            <section class="topic">
+                <h3>نقشه این هفته</h3>
+                <p>تا اینجا برنامه می‌تواند داده را از API بگیرد و نمایش دهد. این هفته پنج قابلیت واقعی‌تر به صفحه فارسی «آب‌وهوای امروز» اضافه می‌شود:</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>قابلیت</th>
+                                <th>ابزار</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>نمایش تاریخ و ساعت</td>
+                                <td><code>Date</code></td>
+                            </tr>
+                            <tr>
+                                <td>نمایش تاریخ شمسی و فارسی</td>
+                                <td><code>Intl.DateTimeFormat</code></td>
+                            </tr>
+                            <tr>
+                                <td>تصمیم‌گیری برنامه، مثل «هوا سرد است، کت بپوش»</td>
+                                <td>شرط‌ها</td>
+                            </tr>
+                            <tr>
+                                <td>سازگاری با موبایل، تبلت و دسکتاپ</td>
+                                <td><code>Media Query</code> (CSS)</td>
+                            </tr>
+                            <tr>
+                                <td>به‌خاطر سپردن آخرین شهر انتخابی</td>
+                                <td><code>LocalStorage</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ----- بخش ۱: Date ----- -->
+            <section class="topic">
+                <h3>۱. تاریخ و زمان با <code>Date</code></h3>
+
+                <p><code>Date</code> آبجکتی است که یک لحظه مشخص از زمان را نگه می‌دارد، مثل عکسی از ساعت و تقویم. وقتی ساخته می‌شود همان لحظه را نگه می‌دارد و خودش جلو نمی‌رود.</p>
+
+                <figure class="code-block">
+                    <pre><code>let now = new Date();                    // لحظه فعلی، طبق ساعت کامپیوتر کاربر
+let a = new Date(2026, 11, 24);          // ۲۴ دسامبر ۲۰۲۶، ماه 11 یعنی دسامبر
+let c = new Date(2026, 11, 24, 14, 30);  // با ساعت و دقیقه</code></pre>
+                </figure>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>متد</th>
+                                <th>معنی</th>
+                                <th>بازه مقدار</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>getFullYear()</code></td>
+                                <td>سال</td>
+                                <td>مثلاً 2026</td>
+                            </tr>
+                            <tr>
+                                <td><code>getMonth()</code></td>
+                                <td>ماه</td>
+                                <td>0 تا 11</td>
+                            </tr>
+                            <tr>
+                                <td><code>getDate()</code></td>
+                                <td>روز ماه</td>
+                                <td>1 تا 31</td>
+                            </tr>
+                            <tr>
+                                <td><code>getDay()</code></td>
+                                <td>روز هفته</td>
+                                <td>0 تا 6، صفر یعنی یکشنبه</td>
+                            </tr>
+                            <tr>
+                                <td><code>getHours()</code></td>
+                                <td>ساعت</td>
+                                <td>0 تا 23</td>
+                            </tr>
+                            <tr>
+                                <td><code>getMinutes()</code></td>
+                                <td>دقیقه</td>
+                                <td>0 تا 59</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>ماه‌ها مثل اندیس آرایه از صفر شمرده می‌شوند، پس برای نمایش شماره ماه به کاربر باید <code>getMonth() + 1</code> بنویسی. <code>getDay()</code> هم یک عدد 0 تا 6 است و می‌شود از آن به عنوان اندیس آرایه استفاده کرد:</p>
+
+                <figure class="code-block">
+                    <pre><code>let days = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'];
+console.log('امروز ' + days[new Date().getDay()] + ' است');   // getDay اندیس آرایه است</code></pre>
+                </figure>
+
+                <p>متدهای <code>set</code> همتای <code>get</code> هستند و آبجکت اصلی را تغییر می‌دهند. جاوااسکریپت سرریز را خودش اصلاح می‌کند، پس «n روز بعد» ساده است:</p>
+
+                <figure class="code-block">
+                    <pre><code>let d = new Date(2026, 11, 24);
+d.setDate(d.getDate() + 8);     // ۸ روز بعد
+console.log(d.getMonth());      // 0، ژانویه سال بعد
+console.log(d.getFullYear());   // 2027
+
+let today = new Date();
+let nextWeek = new Date(today);   // کپی، تا today تغییر نکند
+nextWeek.setDate(nextWeek.getDate() + 7);</code></pre>
+                </figure>
+
+                <p>برای تبدیل به متن فارسی و ساعت زنده:</p>
+
+                <figure class="code-block">
+                    <pre><code>let now = new Date();
+now.toLocaleDateString('fa-IR');   // تاریخ شمسی با ارقام فارسی
+now.toLocaleTimeString('fa-IR');   // ساعت
+
+function showTime() {
+  let now = new Date();   // هر بار Date تازه، چون قدیمی جلو نمی‌رود
+  document.querySelector('#clock').textContent = now.toLocaleTimeString('fa-IR');
+}
+
+showTime();                    // یک‌بار فوراً
+setInterval(showTime, 1000);   // هر ۱۰۰۰ میلی‌ثانیه، یعنی هر ثانیه</code></pre>
+                </figure>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>ماه صفرمبنا است. <code>new Date(2026, 12, 1)</code> ماه دوازدهم نیست و به ژانویه 2027 سرریز می‌کند.</li>
+                    <li><code>getDate()</code> روز ماه است و <code>getDay()</code> روز هفته که از یکشنبه شروع می‌شود.</li>
+                    <li><code>Date</code> خودش جلو نمی‌رود. برای ساعت زنده باید هر بار <code>new Date()</code> تازه بسازی.</li>
+                    <li><code>set</code> آبجکت اصلی را تغییر می‌دهد. قبل از آن کپی بگیر.</li>
+                    <li><code>new Date('2026-12-24')</code> به صورت نیمه‌شب UTC تفسیر می‌شود و ممکن است روز جابه‌جا شود. از <code>new Date(سال, ماه, روز)</code> استفاده کن.</li>
+                    <li>بدون <code>new</code>، <code>Date()</code> فقط یک متن برمی‌گرداند.</li>
+                    <li><code>Date</code> از ساعت کامپیوتر کاربر می‌آید. اگر آن ساعت اشتباه باشد، نتیجه هم اشتباه است.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۲: Intl.DateTimeFormat ----- -->
+            <section class="topic">
+                <h3>۲. <code>Intl.DateTimeFormat</code></h3>
+
+                <p><code>toLocaleDateString('fa-IR')</code> فقط یک قالب ثابت می‌دهد. برای «پنجشنبه ۳ دی ۱۴۰۵» به <code>Intl.DateTimeFormat</code> نیاز داری. این یک قالب‌ساز تاریخ است، مثل قالب شیرینی‌پزی: خمیر (<code>Date</code>) یکی است و قالب (<code>Intl</code>) شکل نمایش را تعیین می‌کند. Locale برچسب زبان و منطقه است، مثل <code>fa-IR</code> برای فارسی ایران که تقویم شمسی و ارقام فارسی را خودکار می‌دهد.</p>
+
+                <p>روش کار: قالب را با <code>new Intl.DateTimeFormat(locale, options)</code> می‌سازی، یک <code>Date</code> به <code>formatter.format(date)</code> می‌دهی و متن آماده برمی‌گردد.</p>
+
+                <figure class="code-block">
+                    <pre><code>let dateFormatter = new Intl.DateTimeFormat('fa-IR', {
+  weekday: 'long',     // نام روز هفته
+  year: 'numeric',
+  month: 'long',       // نام ماه به جای عدد
+  day: 'numeric',
+  timeZone: 'Asia/Tehran'
+});
+
+let timeFormatter = new Intl.DateTimeFormat('fa-IR', {
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false,       // ساعت ۲۴ ساعته
+  timeZone: 'Asia/Tehran'
+});
+
+function updateDateTime() {
+  let now = new Date();
+  document.querySelector('#date').textContent = dateFormatter.format(now);
+  document.querySelector('#clock').textContent = timeFormatter.format(now);
+}
+
+updateDateTime();
+setInterval(updateDateTime, 1000);</code></pre>
+                </figure>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>گزینه</th>
+                                <th>مقادیر رایج</th>
+                                <th>معنی</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>weekday</code></td>
+                                <td><code>'long'</code>، <code>'short'</code></td>
+                                <td>نام روز هفته</td>
+                            </tr>
+                            <tr>
+                                <td><code>year</code> و <code>day</code></td>
+                                <td><code>'numeric'</code>، <code>'2-digit'</code></td>
+                                <td>سال و روز ماه</td>
+                            </tr>
+                            <tr>
+                                <td><code>month</code></td>
+                                <td><code>'long'</code>، <code>'short'</code>، <code>'numeric'</code></td>
+                                <td>نام یا عدد ماه</td>
+                            </tr>
+                            <tr>
+                                <td><code>hour</code>، <code>minute</code>، <code>second</code></td>
+                                <td><code>'numeric'</code>، <code>'2-digit'</code></td>
+                                <td>ساعت، دقیقه و ثانیه</td>
+                            </tr>
+                            <tr>
+                                <td><code>hour12</code></td>
+                                <td><code>true</code> / <code>false</code></td>
+                                <td>ساعت ۱۲ ساعته یا ۲۴ ساعته</td>
+                            </tr>
+                            <tr>
+                                <td><code>timeZone</code></td>
+                                <td><code>'Asia/Tehran'</code>، <code>'UTC'</code></td>
+                                <td>منطقه زمانی. بدون آن، ساعت دستگاه کاربر نمایش داده می‌شود</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="note"><strong>نکته:</strong> فقط بخش‌هایی که در <code>options</code> بنویسی نمایش داده می‌شوند. قالب‌ساز را یک‌بار و بیرون از تابع بساز، نه داخل <code>setInterval</code>.</p>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>فراموش کردن <code>.format(date)</code>: خود <code>formatter</code> متن نیست.</li>
+                    <li>اگر <code>hour</code> ننویسی، ساعت نمایش داده نمی‌شود.</li>
+                    <li>Locale با خط فاصله نوشته می‌شود: <code>'fa-IR'</code> درست و <code>'fa_IR'</code> غلط است.</li>
+                    <li>نام گزینه به حروف بزرگ و کوچک حساس است: <code>weekDay</code> غلط است.</li>
+                    <li>خروجی Intl را با <code>===</code> مقایسه نکن. ظاهر آن در مرورگرها ممکن است کمی فرق کند و فقط برای نمایش است.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۳: شرط‌ها ----- -->
+            <section class="topic">
+                <h3>۳. شرط‌ها (<code>if / else</code>)</h3>
+
+                <p>شرط یعنی «اگر این درست بود، این کار را بکن؛ وگرنه آن کار را»، مثل چراغ راهنمایی. هر شرط یک عبارت درست یا غلط (<code>true</code> یا <code>false</code>) را بررسی می‌کند.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>عملگر</th>
+                                <th>معنی</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+                                <td>مقایسه اندازه</td>
+                            </tr>
+                            <tr>
+                                <td><code>===</code> و <code>!==</code></td>
+                                <td>دقیقاً مساوی و دقیقاً نامساوی، یعنی مقدار و نوع هر دو</td>
+                            </tr>
+                            <tr>
+                                <td><code>&amp;&amp;</code></td>
+                                <td>و: هر دو شرط درست باشند</td>
+                            </tr>
+                            <tr>
+                                <td><code>||</code></td>
+                                <td>یا: حداقل یکی درست باشد</td>
+                            </tr>
+                            <tr>
+                                <td><code>!</code></td>
+                                <td>نه: نتیجه را وارونه می‌کند</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>شرط‌های <code>if / else if / else</code> از بالا به پایین بررسی می‌شوند و فقط اولین شرط درست اجرا می‌شود. پس شرط خاص‌تر را اول بنویس.</p>
+
+                <figure class="code-block">
+                    <pre><code>function getAdvice(temp) {
+  if (temp &gt;= 35) {
+    return 'خیلی گرم است؛ آب بنوشید';
+  } else if (temp &gt;= 25) {
+    return 'هوا گرم است؛ لباس سبک بپوشید';
+  } else if (temp &gt;= 10) {
+    return 'هوا معتدل است؛ یک ژاکت بردارید';
+  } else if (temp &gt;= 0) {
+    return 'هوا سرد است؛ لباس گرم بپوشید';
+  } else {
+    return 'یخبندان؛ کاملاً گرم بپوشید';
+  }
+}
+
+function getGreeting(hour) {
+  if (hour &gt;= 5 &amp;&amp; hour &lt; 12) {   // &amp;&amp; یعنی هر دو شرط
+    return 'صبح بخیر';
+  } else if (hour &gt;= 12 &amp;&amp; hour &lt; 17) {
+    return 'ظهر بخیر';
+  } else if (hour &gt;= 17 &amp;&amp; hour &lt; 21) {
+    return 'عصر بخیر';
+  } else {
+    return 'شب بخیر';
+  }
+}
+
+let hour = new Date().getHours();
+let isNight = hour &lt; 6 || hour &gt;= 19;              // || یعنی حداقل یکی
+document.body.className = isNight ? 'night' : '';   // Ternary، انتخاب بین دو مقدار</code></pre>
+                </figure>
+
+                <p>در شرط، جاوااسکریپت هر مقدار را به <code>true</code> یا <code>false</code> تبدیل می‌کند. مقادیر Falsy فقط این‌ها هستند: <code>false</code>، <code>0</code>، <code>''</code>، <code>null</code>، <code>undefined</code> و <code>NaN</code>. هر چیز دیگر Truthy است.</p>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li><code>=</code> به جای <code>===</code>: <code>if (temp = 30)</code> مقدار می‌دهد و همیشه <code>true</code> است.</li>
+                    <li><code>==</code> نوع را نادیده می‌گیرد: <code>'5' == 5</code> درست است. همیشه <code>===</code> بنویس.</li>
+                    <li>شرط عمومی‌تر اول، شرط خاص‌تر را بی‌اثر می‌کند. اگر <code>temp &gt;= 10</code> اول بیاید، دمای 35 هم همان‌جا گرفته می‌شود.</li>
+                    <li>چند <code>if</code> جدا همه بررسی می‌شوند، ولی <code>else if</code> فقط اولین شرط درست را اجرا می‌کند.</li>
+                    <li><code>10 &lt; temp &lt; 20</code> درست کار نمی‌کند. بنویس <code>temp &gt; 10 &amp;&amp; temp &lt; 20</code>.</li>
+                    <li><code>input.value</code> و <code>localStorage</code> رشته‌اند. قبل از مقایسه عددی، <code>Number()</code> بزن.</li>
+                    <li><code>0</code> Falsy است و <code>if (temp)</code> برای دمای صفر رد می‌شود. رشته <code>'false'</code> هم Truthy است.</li>
+                    <li>Ternary فقط برای دو حالت است. برای بیشتر، <code>if / else if</code> بنویس.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۴: Media Query ----- -->
+            <section class="topic">
+                <h3>۴. <code>Media Query</code> و طراحی واکنش‌گرا</h3>
+
+                <p>این بخش CSS است، نه جاوااسکریپت. صفحه واکنش‌گرا خودش را با اندازه صفحه‌نمایش تطبیق می‌دهد، مثل آبی که شکل ظرف را می‌گیرد. Media Query یک شرط در CSS است: «اگر عرض صفحه این‌قدر بود، این استایل‌ها را اعمال کن». Breakpoint عرضی است که چیدمان در آن عوض می‌شود.</p>
+
+                <figure class="code-block">
+                    <figcaption>HTML، داخل head</figcaption>
+                    <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+                </figure>
+
+                <p class="note"><strong>نکته:</strong> بدون تگ <code>viewport</code>، موبایل صفحه را مثل دسکتاپ نشان می‌دهد و Media Query کار نمی‌کند.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th><code>max-width: 600px</code></th>
+                                <th><code>min-width: 600px</code></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>فعال وقتی</td>
+                                <td>عرض صفحه 600 یا کمتر باشد</td>
+                                <td>عرض صفحه 600 یا بیشتر باشد</td>
+                            </tr>
+                            <tr>
+                                <td>سبک</td>
+                                <td>Desktop First</td>
+                                <td>Mobile First</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>رویکرد ما Mobile First است: اول استایل پایه را برای موبایل و بدون Media Query می‌نویسی، بعد با <code>min-width</code> چیزهایی برای صفحه‌های بزرگ‌تر اضافه می‌کنی.</p>
+
+                <figure class="code-block">
+                    <figcaption>CSS</figcaption>
+                    <pre><code>/* پایه: موبایل، یک ستون */
+.weather__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* تبلت و بالاتر، دو ستون */
+@media (min-width: 600px) {
+  .weather__cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* دسکتاپ و بالاتر، سه ستون */
+@media (min-width: 900px) {
+  .weather__cards { grid-template-columns: repeat(3, 1fr); }
+}</code></pre>
+                </figure>
+
+                <ul>
+                    <li>Breakpointهای رایج: موبایل تا حدود 600، تبلت 600 تا 900 و دسکتاپ 900 به بالا. این اعداد ثابت نیستند. جایی که طرحت خراب می‌شود، Breakpoint بگذار.</li>
+                    <li>ترکیب شرط‌ها: <code>and</code> یعنی هر دو، مثل <code>(min-width: 600px) and (max-width: 900px)</code>. کاما یعنی هر کدام. <code>orientation: landscape</code> صفحه افقی را می‌گیرد.</li>
+                    <li>تست: در F12 دکمه Toggle Device Toolbar (<code>Ctrl + Shift + M</code>) را بزن و عرض را تغییر بده.</li>
+                    <li>کارت‌هایی که با <code>createElement</code> و کلاس <code>weather__card</code> ساختی همین‌جا استایل می‌گیرند. با اضافه شدن شهر جدید، بدون تغییر CSS در ستون درست قرار می‌گیرد.</li>
+                </ul>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>فراموش کردن تگ <code>viewport</code>: مهم‌ترین علت کار نکردن Media Query در موبایل.</li>
+                    <li>Media Query را بعد از استایل پایه بنویس. هر دو قانون برای یک عنصر باشند، قانون بعدی در فایل برنده می‌شود.</li>
+                    <li>در Mobile First، <code>min-width</code>ها باید از کوچک به بزرگ باشند: اول 600 و بعد 900.</li>
+                    <li>واحد و پرانتز را فراموش نکن: <code>@media (max-width: 600px)</code> درست است، <code>@media max-width: 600</code> غلط.</li>
+                    <li>عرض ثابت مثل <code>width: 800px</code> روی موبایل بیرون می‌زند. از <code>max-width</code>، درصد و <code>fr</code> استفاده کن.</li>
+                    <li>کل استایل را داخل Media Query کپی نکن. فقط تفاوت‌ها را بنویس.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۵: LocalStorage ----- -->
+            <section class="topic">
+                <h3>۵. <code>LocalStorage</code></h3>
+
+                <p>متغیرها با Refresh یا بستن صفحه پاک می‌شوند. <code>LocalStorage</code> دفترچه‌ای داخل مرورگر است با جفت‌های کلید و مقدار. اطلاعات آن بعد از Refresh و حتی بستن مرورگر می‌ماند، مثل یادداشتی که روی یخچال می‌چسبانی.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>دستور</th>
+                                <th>کار</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>setItem(key, value)</code></td>
+                                <td>ذخیره یا جایگزینی</td>
+                            </tr>
+                            <tr>
+                                <td><code>getItem(key)</code></td>
+                                <td>خواندن. اگر کلید نباشد <code>null</code> می‌دهد</td>
+                            </tr>
+                            <tr>
+                                <td><code>removeItem(key)</code></td>
+                                <td>حذف یک کلید</td>
+                            </tr>
+                            <tr>
+                                <td><code>clear()</code></td>
+                                <td>پاک کردن همه کلیدهای این وب‌سایت</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>LocalStorage فقط رشته ذخیره می‌کند. عدد <code>24</code> به <code>'24'</code> و <code>true</code> به <code>'true'</code> تبدیل می‌شود، و آبجکت به <code>'[object Object]'</code> تبدیل می‌شود که یعنی اطلاعات از دست می‌رود. برای آبجکت و آرایه، قبل از ذخیره <code>JSON.stringify</code> و بعد از خواندن <code>JSON.parse</code> بزن، مثل بسته‌بندی و باز کردن بسته.</p>
+
+                <figure class="code-block">
+                    <pre><code>let weather = { city: 'تبریز', temp: 12 };
+
+localStorage.setItem('lastWeather', JSON.stringify(weather));   // آبجکت به متن
+
+let text = localStorage.getItem('lastWeather');   // رشته یا null
+let obj = JSON.parse(text);                       // متن به آبجکت
+console.log(obj.city);                            // تبریز</code></pre>
+                </figure>
+
+                <p>در اولین بازدید چیزی ذخیره نشده و <code>getItem</code> مقدار <code>null</code> می‌دهد. متن ذخیره‌شده هم ممکن است خراب شده باشد. پس خواندن را این‌طور محافظت کن:</p>
+
+                <figure class="code-block">
+                    <pre><code>function loadSavedWeather() {
+  let text = localStorage.getItem('weather_last');
+  if (text === null) {
+    return null;              // اولین بازدید، چیزی ذخیره نشده
+  }
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    return null;              // متن خراب بود
+  }
+}
+
+// بازیابی شهر آخر، با مقدار پیش‌فرض
+let lastCity = localStorage.getItem('weather_lastCity') || 'tehran';
+select.value = lastCity;
+
+select.addEventListener('change', () =&gt; {
+  localStorage.setItem('weather_lastCity', select.value);
+});</code></pre>
+                </figure>
+
+                <ul>
+                    <li>مقدار Boolean را با <code>=== 'true'</code> بسنج و عدد را با <code>Number(...)</code> بخوان.</li>
+                    <li><code>sessionStorage</code> همین دستورها را دارد ولی با بستن تب پاک می‌شود.</li>
+                    <li>حجم حدود 5 مگابایت است. هر اسکریپت روی صفحه و خود کاربر می‌توانند آن را بخوانند و تغییر دهند. پس رمز عبور و اطلاعات حساس ذخیره نکن و داده را قبل از استفاده اعتبارسنجی کن.</li>
+                    <li>محتوا را در F12 ← Application ← Local Storage می‌بینی.</li>
+                </ul>
+
+                <h4>اشتباهات رایج</h4>
+                <ul>
+                    <li>ذخیره آبجکت بدون <code>JSON.stringify</code> نتیجه <code>[object Object]</code> می‌دهد.</li>
+                    <li>بدون <code>JSON.parse</code> رشته می‌گیری و <code>data.city</code> برابر <code>undefined</code> می‌شود.</li>
+                    <li><code>JSON.parse(null)</code> مقدار <code>null</code> می‌دهد و <code>null.city</code> خطا می‌دهد. اول <code>null</code> را بررسی کن.</li>
+                    <li><code>getItem</code> همیشه رشته می‌دهد: <code>'5' + 1</code> برابر <code>'51'</code> است.</li>
+                    <li>رشته <code>'false'</code> Truthy است، پس <code>if (localStorage.getItem('dark'))</code> برای آن هم <code>true</code> می‌شود.</li>
+                    <li><code>clear()</code> همه کلیدهای سایت را پاک می‌کند. برای یک کلید از <code>removeItem</code> استفاده کن.</li>
+                    <li>تغییر آرایه در حافظه، LocalStorage را عوض نمی‌کند. دوباره <code>setItem</code> بزن.</li>
+                    <li>برای کلیدها نام مشخص بگذار، مثل <code>weather_lastCity</code>، تا با کلیدهای دیگر قاطی نشود.</li>
+                </ul>
+            </section>
+
+            <!-- ----- بخش ۶: پروژه آب‌وهوای امروز ----- -->
+            <section class="topic">
+                <h3>۶. پروژه «آب‌وهوای امروز»: کنار هم گذاشتن مفاهیم</h3>
+
+                <p>صفحه‌ای که تاریخ شمسی و ساعت زنده را نشان می‌دهد، آب‌وهوای شهر انتخابی را از API می‌گیرد، با شرط‌ها توصیه و ظاهر شب و روز را تعیین می‌کند، آخرین شهر و آخرین داده را در LocalStorage نگه می‌دارد و روی موبایل، تبلت و دسکتاپ درست دیده می‌شود.</p>
+
+                <figure class="code-block">
+                    <figcaption>index.html</figcaption>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;آب‌وهوای امروز&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="weather__header"&gt;
+    &lt;h1 class="weather__title"&gt;آب‌وهوای امروز&lt;/h1&gt;
+    &lt;p class="weather__greeting" id="greeting"&gt;&lt;/p&gt;
+    &lt;p class="weather__date" id="date"&gt;&lt;/p&gt;
+    &lt;p class="weather__clock" id="clock"&gt;&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;section class="weather__controls"&gt;
+    &lt;select id="citySelect"&gt;
+      &lt;option value="tehran"&gt;تهران&lt;/option&gt;
+      &lt;option value="tabriz"&gt;تبریز&lt;/option&gt;
+      &lt;option value="shiraz"&gt;شیراز&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/section&gt;
+
+  &lt;p class="weather__message" id="message"&gt;&lt;/p&gt;
+
+  &lt;main class="weather__cards" id="cards"&gt;&lt;/main&gt;
+
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </figure>
+
+                <figure class="code-block">
+                    <figcaption>style.css</figcaption>
+                    <pre><code>/* پایه: موبایل */
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: sans-serif;
+  background: #f4f8fc;
+  color: #1b2a3a;
+}
+
+body.night {
+  background: #14213d;
+  color: #f1f5f9;
+}
+
+.weather__title { font-size: 22px; }
+
+.weather__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.weather__card {
+  padding: 16px;
+  border-radius: 12px;
+  background: #e0ecf8;
+  color: #1b2a3a;
+}
+
+/* تبلت */
+@media (min-width: 600px) {
+  body { padding: 20px; }
+  .weather__title { font-size: 28px; }
+  .weather__cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* دسکتاپ */
+@media (min-width: 900px) {
+  body { max-width: 1000px; margin: 0 auto; }
+  .weather__title { font-size: 34px; }
+  .weather__cards { grid-template-columns: repeat(3, 1fr); }
+}</code></pre>
+                </figure>
+
+                <figure class="code-block">
+                    <figcaption>script.js، توابع تکراری بخش‌های قبل با کامنت مشخص شده‌اند</figcaption>
+                    <pre><code>// ۱) داده: آبجکتی از شهرها، کلید همان مقدار گزینه select است
+let cities = {
+  tehran: { name: 'تهران', lat: 35.69, lon: 51.39 },
+  tabriz: { name: 'تبریز', lat: 38.08, lon: 46.29 },
+  shiraz: { name: 'شیراز', lat: 29.59, lon: 52.58 }
+};
+
+// ۲) قالب‌سازهای Intl، یک‌بار ساخته می‌شوند
+let dateFormatter = new Intl.DateTimeFormat('fa-IR', {
+  weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+  timeZone: 'Asia/Tehran'
+});
+
+let timeFormatter = new Intl.DateTimeFormat('fa-IR', {
+  hour: '2-digit', minute: '2-digit', second: '2-digit',
+  hour12: false, timeZone: 'Asia/Tehran'
+});
+
+let hourFormatter = new Intl.DateTimeFormat('en-US', {
+  hour: 'numeric', hour12: false, timeZone: 'Asia/Tehran'
+});
+
+// ۳) عناصر صفحه
+let select = document.querySelector('#citySelect');
+let message = document.querySelector('#message');
+let container = document.querySelector('#cards');
+
+// ۴) getGreeting و getAdvice: همان توابع شرطی بخش ۳
+
+// ۵) تاریخ، ساعت و ظاهر شب و روز
+function updateDateTime() {
+  let now = new Date();
+
+  document.querySelector('#date').textContent = dateFormatter.format(now);
+  document.querySelector('#clock').textContent = timeFormatter.format(now);
+
+  let hour = Number(hourFormatter.format(now));   // ساعت تهران به صورت عدد
+  document.querySelector('#greeting').textContent = getGreeting(hour);
+
+  let isNight = hour &lt; 6 || hour &gt;= 19;
+  document.body.className = isNight ? 'night' : '';
+}
+
+// ۶) ذخیره آخرین داده، و loadSavedWeather همان تابع بخش ۵ است
+function saveWeather(cityKey, weather) {
+  let data = {
+    cityKey: cityKey,
+    temp: weather.temperature,
+    wind: weather.windspeed
+  };
+  localStorage.setItem('weather_last', JSON.stringify(data));
+}
+
+// ۷) ساخت و نمایش کارت‌ها
+function createCard(title, text) {
+  let card = document.createElement('div');
+  card.className = 'weather__card';
+
+  let h3 = document.createElement('h3');
+  h3.textContent = title;
+
+  let p = document.createElement('p');
+  p.textContent = text;
+
+  card.append(h3, p);
+  return card;
+}
+
+function showCards(cityName, temp, wind) {
+  container.textContent = '';
+  container.append(createCard(cityName, temp + ' °C'));
+  container.append(createCard('باد', wind + ' km/h'));
+  container.append(createCard('توصیه', getAdvice(temp)));
+}
+
+// ۸) دریافت آب‌وهوا، هفته سوم
+async function loadWeather(cityKey) {
+  let city = cities[cityKey];
+
+  try {
+    message.textContent = 'در حال دریافت...';
+
+    let url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat +
+              '&amp;longitude=' + city.lon + '&amp;current_weather=true';
+    let response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error('خطای سرور: ' + response.status);
+    }
+
+    let data = await response.json();
+    let weather = data.current_weather;
+
+    showCards(city.name, weather.temperature, weather.windspeed);
+    saveWeather(cityKey, weather);
+    message.textContent = '';
+  } catch (error) {
+    console.log(error.message);
+
+    // اگر اینترنت یا سرور خطا داد، آخرین داده ذخیره‌شده همان شهر را نشان بده
+    let saved = loadSavedWeather();
+    if (saved !== null &amp;&amp; saved.cityKey === cityKey) {
+      showCards(city.name, saved.temp, saved.wind);
+      message.textContent = 'اینترنت در دسترس نیست؛ آخرین اطلاعات ذخیره‌شده نمایش داده می‌شود';
+    } else {
+      container.textContent = '';
+      message.textContent = 'دریافت اطلاعات ناموفق بود';
+    }
+  }
+}
+
+// ۹) شروع برنامه
+let lastCity = localStorage.getItem('weather_lastCity');
+if (lastCity === null || !(lastCity in cities)) {
+  lastCity = 'tehran';   // اعتبارسنجی داده ذخیره‌شده
+}
+select.value = lastCity;
+
+updateDateTime();
+setInterval(updateDateTime, 1000);
+loadWeather(lastCity);
+
+select.addEventListener('change', () =&gt; {
+  localStorage.setItem('weather_lastCity', select.value);
+  loadWeather(select.value);
+});</code></pre>
+                </figure>
+
+                <p>جریان اجرا:</p>
+                <ol>
+                    <li>صفحه باز می‌شود و شهر آخر از LocalStorage خوانده می‌شود. در اولین بازدید <code>'tehran'</code> است.</li>
+                    <li>تاریخ، ساعت و سلام نمایش داده می‌شود و هر ثانیه به‌روز می‌شود. اگر شب باشد، کلاس <code>night</code> اضافه می‌شود.</li>
+                    <li><code>loadWeather</code> داده را می‌گیرد. اگر موفق بود، سه کارت ساخته و داده ذخیره می‌شود.</li>
+                    <li>اگر شبکه یا سرور خطا داد، آخرین داده ذخیره‌شده همان شهر نمایش داده می‌شود، در صورت وجود.</li>
+                    <li>کاربر شهر دیگری انتخاب می‌کند، رویداد <code>change</code> شهر را ذخیره می‌کند و داده جدید را می‌گیرد.</li>
+                </ol>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>تست</th>
+                                <th>روش</th>
+                                <th>نتیجه مورد انتظار</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ماندگاری شهر</td>
+                                <td>شهر را عوض کن و صفحه را Refresh کن</td>
+                                <td>همان شهر انتخاب‌شده باقی می‌ماند</td>
+                            </tr>
+                            <tr>
+                                <td>حالت آفلاین</td>
+                                <td>در Network گزینه Offline را فعال کن و Refresh کن</td>
+                                <td>پیام «اینترنت در دسترس نیست» و داده ذخیره‌شده، اگر برای همان شهر موجود باشد</td>
+                            </tr>
+                            <tr>
+                                <td>داده خراب</td>
+                                <td>در Application مقدار <code>weather_last</code> را دستی به <code>abc</code> تغییر بده</td>
+                                <td>برنامه خراب نمی‌شود و <code>loadSavedWeather</code> مقدار <code>null</code> می‌دهد</td>
+                            </tr>
+                            <tr>
+                                <td>واکنش‌گرایی</td>
+                                <td><code>Ctrl + Shift + M</code> و تغییر عرض</td>
+                                <td>یک ستون، دو ستون، سه ستون</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ----- جمع‌بندی هفته ----- -->
+            <section class="topic">
+                <h3>جمع‌بندی هفته چهارم</h3>
+                <ul>
+                    <li><code>Date</code>: آبجکت یک لحظه. ماه و روز هفته از 0 شروع می‌شود و <code>getDate()</code> از 1.</li>
+                    <li><code>Intl.DateTimeFormat</code>: قالب‌ساز تاریخ برای هر زبان و تقویم. با <code>fa-IR</code> تاریخ شمسی و فارسی می‌گیری.</li>
+                    <li><code>if / else if / else</code> با <code>===</code>، <code>&amp;&amp;</code>، <code>||</code> و <code>!</code> تصمیم می‌گیرد. Ternary برای انتخاب بین دو مقدار است.</li>
+                    <li><code>Media Query</code>: شرط CSS بر اساس اندازه صفحه. پایه موبایل و بعد <code>min-width</code>.</li>
+                    <li><code>LocalStorage</code>: ذخیره رشته‌ای ماندگار در مرورگر. آبجکت‌ها با <code>JSON.stringify</code> و <code>JSON.parse</code>.</li>
+                </ul>
+
+                <p class="note"><strong>منطق کلی:</strong> زمان (<code>Date</code> و <code>Intl</code>) ← تصمیم (شرط‌ها) ← نمایش واکنش‌گرا (<code>Media Query</code>) ← حافظه ماندگار (<code>LocalStorage</code> و <code>JSON</code>).</p>
+
+                <h4>قوانین مرور</h4>
+                <ol>
+                    <li><code>getMonth()</code> و <code>getDay()</code> از 0 شروع می‌شوند و <code>getDate()</code> روز ماه است.</li>
+                    <li><code>set</code> روی <code>Date</code> آبجکت اصلی را تغییر می‌دهد. اول کپی بگیر.</li>
+                    <li>قالب‌ساز Intl را یک‌بار و بیرون از تابع بساز.</li>
+                    <li>همیشه <code>===</code> بنویس و شرط‌های خاص‌تر را اول بگذار.</li>
+                    <li>تگ <code>viewport</code> را فراموش نکن و Media Queryها را بعد از استایل پایه بنویس.</li>
+                    <li>LocalStorage فقط رشته می‌گیرد. <code>null</code> را بررسی کن، <code>JSON.parse</code> را با <code>try/catch</code> محافظت کن و اطلاعات حساس ذخیره نکن.</li>
+                </ol>
+            </section>
+
+        </article>
+        <!-- پایان هفته چهارم. هفته‌های بعدی را اینجا، زیر همین خط، اضافه کن. -->
+
+        
+    </main>
+    <footer class="page-footer">
+        <a class="to-top" href="#" aria-label="بازگشت به بالای صفحه">↑</a>
+    </footer>
+</body>
+</html>
